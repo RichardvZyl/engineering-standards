@@ -52,11 +52,11 @@ tools before relying on it — rendered context is a snapshot, not ground truth.
 
 <!-- PERSEUS:AUTO:START -->
 ## Extracted Workspace Facts (Zero-Inference)
-- **Tier:** `worktree` | **Path:** `E:\Development\repositories\RichardvZyl\engineering-standards\fully-merged`
+- **Tier:** `repo-root` | **Path:** `E:\Development\repositories\RichardvZyl\engineering-standards\root`
 - **Global context:** `E:\Development\.perseus\context.md`
-- **Parent repo context:** `E:\Development\repositories\RichardvZyl\engineering-standards\root\.perseus\context.md`
+- **Parent container context:** `E:\Development\repositories\RichardvZyl\engineering-standards\.perseus\context.md`
 - **Conventions:** `E:\Development\.context\AGENTS.md` and `E:\Development\repositories\RichardvZyl\engineering-standards\root\standards`
-- **Git:** branch `fully-merged` | HEAD `fc01069 docs(AGENTS): Branching location rule (t1342u / DBOS-27)` | 1 dirty
+- **Git:** branch `main` | HEAD `c90559e Merge pull request #24 from RichardvZyl/chore/consolidate-strays-20261106` | 1 dirty | worktrees: 27 linked
 - **Stacks & manifests (depth 0-1):** none at depth 0-1
 - **Docs:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `.perseus\pack.yaml`
 - **Working memory:** none
