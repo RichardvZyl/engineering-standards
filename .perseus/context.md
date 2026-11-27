@@ -39,8 +39,6 @@ tools before relying on it — rendered context is a snapshot, not ground truth.
 
 ## Workspace State
 
-@query "git log --oneline -5 2>/dev/null || echo '(no git repo)'" fallback="git log unavailable"
-@query "git status --short 2>/dev/null || true" fallback="clean"
 
 ---
 
@@ -51,3 +49,15 @@ tools before relying on it — rendered context is a snapshot, not ground truth.
 
 ## Project Memory
 @memory focus=recent ttl=300
+
+<!-- PERSEUS:AUTO:START -->
+## Extracted Workspace Facts (Zero-Inference)
+- **Tier:** `worktree` | **Path:** `E:\Development\repositories\RichardvZyl\engineering-standards\consolidate-at-risk-20261122`
+- **Global context:** `E:\Development\.perseus\context.md`
+- **Parent repo context:** `E:\Development\repositories\RichardvZyl\engineering-standards\root\.perseus\context.md`
+- **Conventions:** `E:\Development\.context\AGENTS.md` and `E:\Development\repositories\RichardvZyl\engineering-standards\root\standards`
+- **Git:** branch `consolidate-at-risk-20261122` | HEAD `6c67243 release: assign standards VERSION 0.15.0 (resolve version clash)` | 1 dirty
+- **Stacks & manifests (depth 0-1):** none at depth 0-1
+- **Docs:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `.perseus\pack.yaml`
+- **Working memory:** none
+<!-- PERSEUS:AUTO:END -->
