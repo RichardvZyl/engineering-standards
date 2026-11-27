@@ -28,7 +28,7 @@ tools before relying on it — rendered context is a snapshot, not ground truth.
   - Do not weaken `Test-NoProprietaryLeak.ps1` to pass a build; if it fires, fix the content. Tokens are added with `-AddToken`.
   - A change to `standards/**` needs a `standards/VERSION` bump and its own dated `CHANGELOG.md` block. Every standard keeps the read-only vendoring header.
   - Do not edit `live-context.md` by hand; edit `.perseus/context.md`.
-- **Status:** Branch `handoff/lockdown-2026-10-16`. The latest commit adds the lockdown handoff (in-flight state, unpushed work, A2A findings), on top of standards 09-16 work (#15), optional AI-tooling notes (#11) and git discipline (v0.6.0, #12).
+- **Status:** @query "git branch --show-current 2>/dev/null || echo '(detached)'" fallback="branch unknown" @query "git log -1 --oneline 2>/dev/null || echo '(unknown)'" fallback="commit unknown"
 
 ---
 
@@ -39,8 +39,6 @@ tools before relying on it — rendered context is a snapshot, not ground truth.
 
 ## Workspace State
 
-@query "git log --oneline -5 2>/dev/null || echo '(no git repo)'" fallback="git log unavailable"
-@query "git status --short 2>/dev/null || true" fallback="clean"
 
 ---
 
@@ -51,3 +49,15 @@ tools before relying on it — rendered context is a snapshot, not ground truth.
 
 ## Project Memory
 @memory focus=recent ttl=300
+
+<!-- PERSEUS:AUTO:START -->
+## Extracted Workspace Facts (Zero-Inference)
+- **Tier:** `worktree` | **Path:** `E:\Development\repositories\RichardvZyl\engineering-standards\t1346u-pr24-fix`
+- **Global context:** `E:\Development\.perseus\context.md`
+- **Parent repo context:** `E:\Development\repositories\RichardvZyl\engineering-standards\root\.perseus\context.md`
+- **Conventions:** `E:\Development\.context\AGENTS.md` and `E:\Development\repositories\RichardvZyl\engineering-standards\root\standards`
+- **Git:** branch `HEAD` | HEAD `bbe5e77 chore: merge stray branch wip/handoff-dirty-2026-10-27 into consolidation` | 2 dirty
+- **Stacks & manifests (depth 0-1):** none at depth 0-1
+- **Docs:** `AGENTS.md`, `CLAUDE.md`, `README.md`, `.perseus\pack.yaml`
+- **Working memory:** none
+<!-- PERSEUS:AUTO:END -->

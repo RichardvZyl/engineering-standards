@@ -188,7 +188,7 @@ Retrieve exactly what a task needs, when it needs it:
 
 - `@memory mode=search query="<topic>" k=5` — local project memory (FTS5)
 - `@memory mode=narrative` — the distilled project narrative
-- MCP tools: `perseus_memory` (local recall), `perseus_mneme` (cross-session vault)
+- MCP tools: `perseus` (local recall), `perseus_vault_*` (cross-session vault)
 
 Query the vault when a past decision, architecture note, or prior-session
 fact would change your answer; otherwise proceed without it.
