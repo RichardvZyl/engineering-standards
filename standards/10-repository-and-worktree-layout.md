@@ -188,6 +188,13 @@ checkout used as a workspace, and not a live deploy tree. The deploy side of tha
 content-addressed releases, GENERATED banners, refuse-to-start — is
 [`18`](./18-deploy-artifacts-are-not-source.md).
 
+**Verify before planning or execution.** Work targeting `fully-merged` starts by
+checking that the remote integration tip contains the remote default branch and the
+published branch tips for work that was already outstanding. If history is missing,
+bring it into `fully-merged` through the repository's authorized integration path
+and verify the updated remote tip before planning, implementing, or cutting the new
+task branch. Existing integration work and repository approval rules govern the update.
+
 **Create when missing.** On a repository that accepts feature branches or publish
 integration, if `fully-merged` does not exist on the remote, create it as a fast-forward of
 the remote default trunk (read the trunk's name from the remote; do not assume `main` or
