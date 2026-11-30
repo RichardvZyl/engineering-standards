@@ -223,3 +223,11 @@ at all. The exemption is policy-driven and generic; it is not a licence to skip
       entry under `.git/worktrees`.
 - [ ] No prune was run while a worktree's commits were unaccounted for, and nothing was removed
       without a verified archive.
+- [ ] No code exists or runs outside its own repository: no staging folder, no source held only
+      inside WSL, a VM or a container (10.8).
+- [ ] Every long-running service starts from a merged release build of its repository, not from
+      an unmerged worktree or a hand-patched copy (10.8).
+
+## A2A outage recovery exception
+
+All real work goes to A2A peers through the front door. Exception: when A2A is down, bots run the Grok CLI directly (E:\Tools\npm-global\grok.ps1), not through A2A, and only to restore A2A.
