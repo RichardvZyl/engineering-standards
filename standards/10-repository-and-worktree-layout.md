@@ -195,6 +195,14 @@ bring it into `fully-merged` through the repository's authorized integration pat
 and verify the updated remote tip before planning, implementing, or cutting the new
 task branch. Existing integration work and repository approval rules govern the update.
 
+**Branch from the confirmed tip.** Create the task branch from the exact verified
+`fully-merged` commit. Once work is ready, open a pull request targeting the remote
+default branch. For a stack that lands on the integration branch first, open a
+promotion pull request from the integrated tip to the default branch. Preserve the
+original commits through the default-branch merge so subsequent PRs retain their
+history if an earlier PR is dropped. Standard [03](./03-engineering-hygiene.md) governs
+merge order and completed-PR cleanup.
+
 **Create when missing.** On a repository that accepts feature branches or publish
 integration, if `fully-merged` does not exist on the remote, create it as a fast-forward of
 the remote default trunk (read the trunk's name from the remote; do not assume `main` or

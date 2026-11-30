@@ -55,6 +55,20 @@ mechanical checks are automated.
   history that cannot be cleanly reverted, **and** unique work on an upper branch falling
   off because the branch was closed, abandoned after a conflicted retarget, or never
   rebased onto the tip.
+- **Preserve ancestry and prune after every completed PR.** Use a merge commit for
+  a PR into the default branch when work has been integrated on another branch.
+  After the merge, fetch the remote default branch and confirm every commit from
+  the PR head is reachable from it. Check superseded open PRs the same way and
+  close those whose full heads are reachable. Keep open PRs with unique commits.
+  Before deleting a completed PR branch, recheck its current remote tip against
+  the default branch and check whether any open PR or active session needs it.
+  Retarget dependent PRs before removing their base. Keep the default branch,
+  integration branch, and other permanent refs. Record the verified tip, remove
+  only clean completed worktrees, then run `git worktree prune` under the safeguards
+  in [standard 10](./10-repository-and-worktree-layout.md). Safely delete eligible
+  local branches with `git branch -d` and remote branches with a ref update that
+  checks the expected tip, then fetch with prune. Leave dirty worktrees, moved
+  refs, unique commits, and unresolved dependencies in place and report them.
 - **Resolve every stash before the session ends.** A parked stash is uncommitted work.
   Inspect first with `git stash show --include-untracked --stat`; a stash holding only
   git-ignored local files can be popped and dropped.

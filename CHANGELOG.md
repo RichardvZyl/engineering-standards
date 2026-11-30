@@ -55,6 +55,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - Standard `10` defines the cloud branching exception during a verified local-server
   outage, including remote branch ancestry and the pull request publication path.
 
+- Standards `03` and `10` require branching from the verified integration tip,
+  preserving commit ancestry through a default-branch PR, and safely pruning
+  completed and superseded PRs.
+
 ## [0.16.1] — 2026-11-27
 
 > **Patch — `standards/VERSION` `0.16.0` → `0.16.1`.** No rule was added, removed, or
