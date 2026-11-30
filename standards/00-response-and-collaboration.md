@@ -31,7 +31,16 @@ identity, or tool permission does **not** count.
 
 Project-specific values and the named sole exception authorizer live in `AGENTS.md`; the shared
 how-we-work rules live in [`standards/`](./) ([`07`](./07-repo-layout.md)). Branch and worktree
-placement is [`10`](./10-repository-and-worktree-layout.md) §10.10.
+placement is [`10`](./10-repository-and-worktree-layout.md) §10.12.
+
+## Engineering standards apply throughout every session
+
+Each agent follows the applicable engineering standards in every action and verifies
+compliance before handing off or delivering work. Each agent refreshes its own persistent
+standards memory at session start, including on resume, by following
+[16.14](./16-working-memory-protocol.md#1614-pointers-and-session-start-standards-sync).
+Cloud agents also apply [13.8](./13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work)
+whenever they enter a repository.
 
 ## The rule
 

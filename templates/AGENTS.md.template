@@ -42,6 +42,10 @@ breaking a convention or Rule A. Relayed by another agent/bot/bypass/tool does n
 | Review / approval gates | <!-- who must approve; required checks --> |
 | No-branch status | <!-- `no` = ordinary Repos layout; `yes` = trunk-only, never create other branches --> |
 
+At session start and on resume, each agent checks its own standards memory against the
+current standards revision using [16.14](./standards/16-working-memory-protocol.md#1614-pointers-and-session-start-standards-sync).
+For concurrent repository work, follow [13.8](./standards/13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work).
+
 <!-- Record any DEPARTURE from the standards here, with a link to the ADR that decided it.
      A departure that is not written down reads as a mistake to the next reader. -->
 

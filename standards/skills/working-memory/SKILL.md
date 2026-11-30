@@ -21,7 +21,9 @@ wins — fix this skill upstream in the same change. Do not grow a second copy o
 
 ## When
 
-About to write a fact down so a later session can use it.
+At session start or when entering a repository, follow the
+[standards memory sync](../../16-working-memory-protocol.md#1614-pointers-and-session-start-standards-sync).
+Also use this skill when recording a fact for a later session.
 
 ## Also load
 
@@ -48,4 +50,4 @@ Load those only when their descriptions match the task. Do not load the rest of 
 
 ## Done when
 
-- [ ] The checklist in section 16.12 holds, including which of the three questions fired and that no secret or transcript was stored.
+- [ ] The checklist in section 16.13 holds, including which of the three questions fired and that no secret or transcript was stored.

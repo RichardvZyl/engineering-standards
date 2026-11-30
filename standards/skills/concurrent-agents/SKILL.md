@@ -30,6 +30,9 @@ More than one agent can touch the tree, or you are about to write in-flight stat
 
 Load those only when their descriptions match the task. Do not load the rest of the set.
 
+Cloud sessions follow [concurrent repository work](../../13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work)
+on repository entry and before publication.
+
 ## Apply, in this order
 
 1. Exactly one writer per working-memory file. No agent writes another agent's file. The filename carries agent identity and an orchestrator-issued nonce, not a timestamp. Everyone may read.

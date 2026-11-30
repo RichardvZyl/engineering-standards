@@ -42,6 +42,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   used to build `standards-sync` from that branch, so the standards-only sync PR carried its
   unrelated commits.
 
+## [0.17.0] — 2026-11-30
+
+### Added — `standards/`
+
+- Standard `00` requires every agent to uphold the applicable standards throughout a session.
+- Standard `16` makes pointers the retrieval model for standards and agent contextual memory.
+  Each agent checks its own revision checkpoint and applies the standards delta at session start.
+- Standard `13` requires cloud sessions to account for overlapping repository work and verify
+  shared refs before publication. Local sessions use orchestrator assignments where available.
+
 ## [0.16.1] — 2026-11-27
 
 > **Patch — `standards/VERSION` `0.16.0` → `0.16.1`.** No rule was added, removed, or
@@ -64,7 +74,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [0.16.0] — 2026-11-26
 
-> **Minor — `standards/VERSION` `0.15.0` → `0.16.0`.** Adds **No stray branches** (10.10) and
+> **Minor — `standards/VERSION` `0.15.0` → `0.16.0`.** Adds **No stray branches** (10.12) and
 > **Conventions first** (00); wire-through in 03 and 07.
 
 ### Added — `standards/`

@@ -373,3 +373,51 @@ names it.
 - [ ] No secrets in the handover (16.2.2).
 - [ ] When the board returned, status was synced back and the sync was recorded. The file set is the
       outage record, not a second live checklist.
+- [ ] Each agent checked its own standards checkpoint against the authoritative revision at
+      session start, applied the delta or rebuilt the index, and resolved the applicable rules
+      by pointer (16.14).
+
+## 16.14 Pointers and session-start standards sync
+
+**Pointers govern the design of the standards and all agent contextual memory.** Each rule,
+decision, or fact has one authoritative home. Standards indexes, agent instructions, skills,
+memory stores, handoffs, and rendered context refer to it by a stable logical identifier and
+a resolvable locator. A pointer carries enough scope to select the right source and section.
+Cross-references link to the owning rule. Sources that move leave an updated route, and
+durable pointers follow the lifetime rule in 16.8. Access to the target follows 16.10.
+
+Agents load the entry point and the sections needed for the current decision. They resolve
+further pointers as scope changes. Summaries serve as search cues. Each load-bearing rule
+or fact is resolved against its authoritative source before use. This keeps the prompt small
+while preserving access to the full standards and relevant context.
+
+**Each agent retains its own persistent standards checkpoint and delta.** The record is
+scoped to the standards source and target repository, and holds the last verified revision,
+a compact pointer index, and the latest applied delta. A delta identifies rules and routes
+added, changed, moved, or removed between the previous and current verified revisions.
+Shared infrastructure may host this record with agent-scoped ownership. Parallel sessions
+use separate checkpoints or conditional updates that reject stale writes.
+
+At the start of every session, including resumed sessions, and when entering another
+repository, each agent:
+
+1. Resolves the governing standards ref from repository instructions and checks it against
+   the authoritative remote or configured distribution. Uses the applicable vendored
+   standards and recorded repository departures. Resolves the upstream source where the
+   repository explicitly delegates a rule to it.
+2. Compares the current revision with its checkpoint, derives the delta from the versioned
+   source, and reads the authoritative sections affected by the delta and relevant to the
+   work. Updates its pointer index and invalidates removed or superseded entries. If
+   revisions match, it retains the index and resolves the applicable rules on demand.
+3. Rebuilds the pointer index from the current source when the checkpoint is missing or the
+   revision history cannot supply a reliable delta. Commits the checkpoint and delta
+   together only after verification. An ephemeral runtime uses a configured persistent
+   store if available and otherwise rebuilds every session.
+4. Reports when authority or freshness cannot be verified, retains the previous verified
+   checkpoint, and pauses actions whose compliance depends on the unresolved standards
+   while independent work continues.
+
+If the governing revision changes during work, the agent repeats the delta check before
+its next affected action and revalidates affected work before publication. Revision
+identifiers in checkpoints are machine-maintained comparison keys. Durable prose points to
+the live source and the check that resolves its revision (standard 09).

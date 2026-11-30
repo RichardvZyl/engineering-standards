@@ -63,5 +63,6 @@ markdown file outside this directory without a skill fails the integrity check.
 | [`agent-file-placement`](./agent-file-placement/SKILL.md) | [`standards/14-agent-working-directories-and-file-placement.md`](../14-agent-working-directories-and-file-placement.md) |
 | [`workflow-and-plan`](./workflow-and-plan/SKILL.md) | [`standards/15-workflow-and-plan-pair.md`](../15-workflow-and-plan-pair.md) |
 | [`working-memory`](./working-memory/SKILL.md) | [`standards/16-working-memory-protocol.md`](../16-working-memory-protocol.md) |
+| [`agent-execution`](./agent-execution/SKILL.md) | [`standards/17-agent-execution.md`](../17-agent-execution.md) |
 | [`deploy-artifacts`](./deploy-artifacts/SKILL.md) | [`standards/18-deploy-artifacts-are-not-source.md`](../18-deploy-artifacts-are-not-source.md) |
 | [`apply-engineering-standards`](./apply-engineering-standards/SKILL.md) | Router. No rule of its own. |
