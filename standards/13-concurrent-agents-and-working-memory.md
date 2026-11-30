@@ -18,7 +18,8 @@ afterwards.**
 **Rule.** Every working-memory file has **exactly one writer**, and **no agent ever writes another
 agent's file.** An agent's own files are the ones named from its identity and session identifier: its
 working file, and any drain file a protocol pairs with it (standard 16.5). Every agent may read every
-file.
+file. A board-fallback handover (standard 16.12) is not an exception: `context.md`, each file under
+`todo/`, and each file under `done/` still has exactly one writer.
 
 **Mechanism.** The filename carries the agent identity and a unique session identifier issued by the
 orchestrator — a nonce, not a timestamp — so two sessions for the same agent cannot select the same
@@ -144,3 +145,27 @@ standard 17 gives to long-running processes.
 - [ ] Generated context surfaces are neither written to as working memory nor read as authored.
 - [ ] Agent identifiers differ by more than case, avoid reserved names, and keep paths short.
 - [ ] A running tasklist exists for multi-step work and is updated in place as each step completes.
+
+- [ ] Concurrent repository work was coordinated and shared refs were rechecked before
+      publication (13.8).
+
+## 13.8 Concurrent repository work
+
+**A cloud agent assumes another session can target the same repository, branch, or files
+at any time.** At startup and before changing a shared ref or publishing work, refresh the
+remote refs and check open pull requests and any available coordination record for overlap.
+Isolate writes in a session-owned worktree or checkout and a branch permitted by the
+repository's branch rules. Record the target ref, task scope, branch, and session identity
+in the available coordination record so other agents can discover the work.
+
+Cloud sessions coordinate using shared, remotely visible state. Treat an empty search as
+an observation at that moment. When scope overlaps, agree on ownership through the
+orchestrator or a durable coordination record before touching the overlap. Independent
+work can continue. Before publishing, compare the target and destination refs to the
+revisions used for the work. If either moved, inspect the changes, preserve other agents'
+work, and revalidate before retrying. Use a push or update that rejects concurrent changes.
+Every session owns its working-memory writes as specified in 13.1.
+
+Local agents use orchestrator assignments to avoid overlap when available. They apply the
+same ownership and ref checks whenever they share a checkout, branch, or task scope, or
+when coordination is unavailable.

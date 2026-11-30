@@ -13,6 +13,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added — repository (not vendored; `standards/VERSION` unchanged)
+
+- **`branch-location-guard/`:** shareable fail-closed git hooks enforcing Branching
+  location via original `Get-Decision` (outside-base, wrong-depth, root leaf,
+  git-dir==common-dir; original reason strings; `-Hook`; undecidable fail-closed;
+  `BRANCH_GUARD_BASE` only; `BRANCH_GUARD_MODE` enforce|log|no-branch;
+  `BRANCH_GUARD_ROOT_NAME`; original `BRANCH_GUARD_LOG` shape; WSL translation; POSIX
+  fallback; pre-push `cat >/dev/null`; `Install-BranchGuard.ps1` with
+  `.prev-YYYYMMDD` keep / `.pre-branch-guard` restore; GitHub audit; original five
+  Pester cases + extensions; `ROLLOUT.md`). Hooks dormant until local
+  `core.hooksPath=.githooks`.
+- **`AGENTS.md`:** Branching location rule pointing at the guard package (env-var base,
+  no hardcoded drive path).
+
 ### Fixed — repository (not vendored; `standards/VERSION` unchanged)
 
 - **`.github/workflows/standards-sync.yml` template:** the push step used
@@ -27,6 +41,75 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   `ref: ${{ github.event.repository.default_branch }}`. A manual dispatch from a feature branch
   used to build `standards-sync` from that branch, so the standards-only sync PR carried its
   unrelated commits.
+
+## [0.17.0] — 2026-11-30
+
+### Added — `standards/`
+
+- Standard `00` requires every agent to uphold the applicable standards throughout a session.
+- Standard `16` makes pointers the retrieval model for standards and agent contextual memory.
+  Each agent checks its own revision checkpoint and applies the standards delta at session start.
+- Standard `13` requires cloud sessions to account for overlapping repository work and verify
+  shared refs before publication. Local sessions use orchestrator assignments where available.
+
+- Standard `10` defines the cloud branching exception during a verified local-server
+  outage, including remote branch ancestry and the pull request publication path.
+
+- Standards `03` and `10` require branching from the verified integration tip,
+  preserving commit ancestry through a default-branch PR, and safely pruning
+  completed and superseded PRs.
+
+## [0.16.1] — 2026-11-27
+
+> **Patch — `standards/VERSION` `0.16.0` → `0.16.1`.** No rule was added, removed, or
+> tightened. The standards set gains an agent-skill projection. A repository that does not
+> load the skills remains compliant.
+
+### Added — `standards/`
+
+- `standards/skills/` — one `SKILL.md` per standards file, plus the router
+  `apply-engineering-standards`. A skill is the trigger and the order of work. The numbered
+  file stays the rule. The projection is vendored with `standards/` because that is the tree
+  the sync already mirrors. See [`standards/skills/README.md`](standards/skills/README.md).
+
+### Changed — repository (not vendored)
+
+- `scripts/Test-StandardsIntegrity.ps1` — every standard has one skill; a skill opens with
+  frontmatter and still carries the vendoring header.
+- `scripts/Link-StandardsSkills.ps1` — links each skill into a harness directory. Never copies.
+- `README.md`, `AGENTS.md`, and `templates/AGENTS.md.template` point at the projection.
+
+## [0.16.0] — 2026-11-26
+
+> **Minor — `standards/VERSION` `0.15.0` → `0.16.0`.** Adds **No stray branches** (10.12) and
+> **Conventions first** (00); wire-through in 03 and 07.
+
+### Added — `standards/`
+
+- `standards/10-repository-and-worktree-layout.md` — **No stray branches (10.10):** trunk-only
+  (no-branch) repositories never receive non-default branches from an agent; bypass/admin
+  rights are not permission. Other repositories keep branches only as Repos-layout worktrees
+  beside `root/` plus `fully-merged`; no parking branches. Exceptions only from the sole
+  exception authorizer named in `AGENTS.md`, given directly. Cross-links the branch-location
+  guard as local enforcement.
+- `standards/00-response-and-collaboration.md` — **Conventions first:** before any other work,
+  conventions must be **known and observed** (especially git); documented-but-ignored is a
+  violation; if missing, the only allowed work is a draft PR that documents them; exceptions
+  require direct authorization from the sole exception authorizer named in `AGENTS.md`
+  (not relayed by agent/bot/bypass/tool).
+
+### Changed — `standards/`
+
+- `standards/03-engineering-hygiene.md` — Git bullet pointing at 10.10.
+- `standards/07-repo-layout.md` — `AGENTS.md` must record the conventions an agent needs before
+  starting; missing → Conventions first.
+
+### Added — repository (not vendored)
+
+- Kit `AGENTS.md` and `templates/AGENTS.md.template` carry the standing rules, name Richard as
+  sole exception authorizer (direct only), and list this estate's no-branch instances; point at
+  the branch-location guard package (draft
+  [PR #39](https://github.com/RichardvZyl/engineering-standards/pull/39)) for Rule A enforcement.
 
 ## [0.15.0] — 2026-11-22
 
@@ -44,6 +127,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 - `standards/03-engineering-hygiene.md` — added "Deletion is recoverable": preferred deletion goes through the platform's recoverable-destruction facility; force-rm is not a default; agent harnesses should block permanent-delete commands and route deletion through a recoverable helper.
 
+## [0.12.0] — 2026-11-20
+
+> **Minor — `standards/VERSION` `0.11.0` → `0.12.0`.** Standard 10 now forbids switching the branch checked out in `root/`, requires a sync with `origin` before any create, read, update, or delete, and limits exploration of a repository to `root/` unless the task is about the worktrees.
+
+### Added — `standards/`
+
+- `standards/10-repository-and-worktree-layout.md` — **Sync `root/` with `origin` before any create, read, update, or delete** (10.9). Fetch, then fast-forward the base to the remote's default branch. Stop if it will not fast-forward. A stale base is the wrong repository.
+- `standards/10-repository-and-worktree-layout.md` — **Exploring a repository reads `root/` only** (10.10). Sibling worktrees are unmerged work. Read one only when the instruction names it, or when the task is about the worktrees themselves, such as cleaning every working branch.
+
+### Changed — `standards/`
+
+- `standards/10-repository-and-worktree-layout.md` — **`root/` stays on the default branch.** The branch checked out in the base is the remote's default branch (`main` or `master`; read it from `origin/HEAD`). `git switch`, `git checkout` of another branch, and `git checkout -b` are forbidden in `root/`. A new branch is a sibling worktree created from `origin/<default>` after the sync, and that command does not change the branch in the base. The repository directory is named after the repository.
+- `standards/03-engineering-hygiene.md` — the worktree bullet now points at those three rules instead of leaving `git checkout -b` available in the base.
+
+## [0.11.0] — 2026-11-17
+
+> **Minor — `standards/VERSION` `0.10.0` → `0.11.0`.** A rule is added. Nothing written under `0.10.0` becomes invalid. Lands after `0.10.0` (standard 17, PR #25); if this PR merges first, swap the two version numbers instead. The review checklist that was 16.12 is now 16.13.
+
+### Added — `standards/`
+
+**File handover when the team's board or coordination tool is unreachable.** Merged into `standards/16-working-memory-protocol.md` as **16.12**, not added as a new file. While the board can be reached, shared job status stays on it. When it is down, agents keep a durable shared handover — `context.md` (goal, where the plan and job status live, a tick list, an update log), `todo/` (one file per open item, with the pointers and a notes section), and `done/` (one file per finished topic; trimming moves detail here and does not delete it). Every open bullet points at its `todo/` file. Thin files are filled in. When the board returns, status is synced back and the sync is recorded; the files stay as the outage record and stop being a second live checklist. No secrets.
+
+Kept by cross-reference rather than restated:
+
+- **16.1** — the board remains a failed *working-memory* surface when it is an unamended snapshot. 16.12 is the substitute for the coordination tool, and that substitute is amended.
+- **13.1 / 13.2** — one writer per handover file (`context.md`, each `todo/` file, each `done/` file) and whole-file rename-into-place. One sentence in 13.1 says the handover is not a shared-write exception. 13.6 is unchanged; 16.13 carries the handover checks.
+- **14.4** — the handover is not scratch and does not go under `.temp/`. One paragraph in 14.4 and a 14.6 checklist line.
+- **16.5** — `done/` follows the existing drain rule (move, do not delete, record why). It is not a second copy of that rule.
+- **04** — an existing planning document stays the source of truth for items it owns; `context.md` points at it.
+- **09, 12, 16.2.2** — no absolute path, no secrets. Cited, not rewritten.
+
 ## [0.10.0] — 2026-11-22
 
 > **Minor — `standards/VERSION` `0.9.0` → `0.10.0`.** Standard `18` is added; standards `03`, `07`, `10`, `11` and `14` gain operational stacked-PR merge-order rules; standard `10` §10.8 adds "no code outside its own repository, ever"; and an A2A-outage recovery exception is recorded for the Grok CLI.
@@ -59,6 +173,46 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 > Number **18** (not 17): sibling branch `standards/17-agent-execution` already claims `17-agent-execution.md` on origin; this line keeps the permanent-number rule collision-free.
 
 **Standard `18` — deploy artifacts are not source.** Earned when a published content-addressed release was edited in place because the deploy tree still looked like a TypeScript project. Names six conventions: **Deploy layout is not a repository**, **GENERATED banner and refuse-to-start**, **Read-only deploy tree**, **Config vs code separation**, **BUILD provenance**, and **Publish-only path**. Source stays under `${dev-root}/repositories` on `fully-merged`; runtimes consume minified, mildly obfuscated bundles with `BUILD.json` and a hard launcher refusal when the tree looks like source. ADR [`0001`](./docs/adr/0001-deploy-artifacts-are-not-source.md) records the options.
+## [0.10.0] — 2026-11-17
+
+> **Minor — `standards/VERSION` `0.9.0` → `0.10.0`.** Rules are added. Nothing written under
+> `0.9.0` becomes invalid.
+
+### Added — `standards/`
+
+**Standard `17` — agent execution.** How an agent runs work, published in a file the work is
+checked against. The obligations had been stated in conversation, which is the condition
+`17.1` exists to forbid. They are one subject, so they ship as one standard. Hygiene (`03`),
+evidence (`11`), working-memory writes (`13`), file placement (`14`), and the memory-surface
+rule (`16`) keep their own jobs; `17` points at them and does not restate them.
+
+- `standards/17-agent-execution.md` — **rules in checked files, script first, completion by
+  notice, long work detached.** 17.1: a rule an agent must follow lives in a file the work is
+  checked against; chat and memory are not that file. 17.2 is the script-first rule, carried
+  verbatim: prefer a script whenever it is meaningfully cheaper than performing the work by
+  inference and the model's only role is to interpret or act on the script's output; the
+  script runs to completion without being interrupted by new messages, leaves no residual
+  process, window, or file beyond its explicit report, and includes an explicit completion
+  signal (exit code plus a final status line, a well-known report file, or an equivalent
+  machine-readable marker). Fallback is the next-cheapest reliable method, and only after the
+  script fails or is clearly unsuitable. 17.3: the agent is notified when the script finishes
+  and does not poll. A harness that can start a background command with no model attached
+  does so and delivers the notice; the agent then reads only the summary. Any other harness
+  gets a done marker or report plus a completion message. The summary is that named signal,
+  which is 11.3 and 11.7 applied to job completion. 17.4: work that can outlive the turn runs
+  detached from the shell and the chat, so neither a message nor a disconnect interrupts it.
+  The job writes an ETA line and, on finish, a `.done` marker under
+  `${dev-root}/.temp/<task>/`, as the single writer, by rename into place (13.1, 13.2). A
+  reconnect check, itself detached, is scheduled from that ETA at the last 30%, 20%, 10%, and
+  0. A five-minute loop is the schedule this rule refuses. Each look exits; a checkpoint that
+  came due while disconnected runs when the connection returns; a dead job is resumed. The
+  ETA stays in the report, because 09 forbids copying a volatile number into a durable
+  document. When the operator returns and starts work, the job is finished or already resumed.
+
+### Changed
+
+- `README.md` — the standards-set index gains the `17-agent-execution.md` row. The row names
+  the owner. It is not a second statement of the rules.
 
 ## [0.9.0] — 2026-11-05
 

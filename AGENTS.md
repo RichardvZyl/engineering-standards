@@ -1,12 +1,68 @@
 # AGENTS.md — working in this repository
 
+## Branching location
+
+Branching is ONLY allowed from a git repo under E:\Development\repositories\RichardvZyl, and ONLY as a new worktree next to that repo's root\ (E:\Development\repositories\RichardvZyl\{repo}\{new-worktree}). Never branch inside root\ itself, never branch anywhere else.
+
+Commits and pushes are allowed only from a linked worktree at
+`${BRANCH_GUARD_BASE}/<repo>/<worktree>`. Never from `${BRANCH_GUARD_BASE}/<repo>/root`,
+never outside `${BRANCH_GUARD_BASE}`. Fail closed. `BRANCH_GUARD_BASE` is an environment
+variable with no hardcoded default — if unset, the guard refuses. Enforcement lives in
+[`branch-location-guard/`](./branch-location-guard/) (committed `.githooks/`, activated
+locally via `Install-BranchGuard.ps1 -Apply`; inactive on CI/cloud unless installed).
+
+Cloud sessions follow the [local-server outage exception](./standards/10-repository-and-worktree-layout.md#1013-cloud-branching-during-a-local-server-outage).
+Resolve this repository's approved local-server health check through the estate's operator or
+runtime configuration. Direct authorization under the standing rules can cover one session.
+
 This file governs work on **`engineering-standards` itself**. It is not the file a consuming
 repo gets; that one is [`templates/AGENTS.md.template`](./templates/AGENTS.md.template).
 
 Read this before editing anything. The failure modes here are unusual, and none of them
 announce themselves.
 
+## Standing rules (agents)
+
+**Sole exception authorizer:** Richard. Only Richard, speaking **directly**, may authorize a
+departure from Rule A or Rule B. Authorization relayed by another agent, bot, ruleset bypass,
+admin role, connector identity, or tool permission does **not** count.
+
+### A — No stray branches
+
+Agents never create branches in **no-branch** repositories, even when a GitHub ruleset
+bypass, admin role, or connector identity would allow it — bypass rights are never
+permission. In every other repository, branches exist only as linked worktrees under the
+Repos layout (`${BRANCH_GUARD_BASE}/<repo>/root` plus sibling worktree folders and
+`fully-merged`); no `backup/`, `wip/`, `snapshot/`, `preserve/`, or ad-hoc parking branches.
+Any exception requires explicit authorization from Richard directly (see above).
+
+**This estate's no-branch repositories:** `grok-bot-workspace`, the development-root
+repository (the git repo at the Development folder root), and the drive-root repository.
+Context: `grok-bot-workspace` has a "Restrict branch creation to main" ruleset yet still
+accumulated many non-default branches via admin bypass — that must not recur.
+
+**Enforcement:** standard [`10`](./standards/10-repository-and-worktree-layout.md) §10.12;
+local hooks in the branch-location guard package (draft
+[PR #39](https://github.com/RichardvZyl/engineering-standards/pull/39)).
+
+### B — Conventions first
+
+Before starting any work in a repository, an agent must **know and observe** that
+repository's conventions — especially its git conventions (layout, default branch, branch
+naming, commit style, worktree placement, no-branch status), plus build/test/publish path,
+labels, and review/approval gates — and they must be documented in the repository
+(`AGENTS.md` or equivalent). Documented-but-ignored is a violation. If they are not
+documented, the first and only work allowed is a draft PR documenting them; stop until that
+exists. Breaking any repository convention requires explicit authorization from Richard
+directly (see above). Binding text:
+[`standards/00`](./standards/00-response-and-collaboration.md) (Conventions first) and
+[`standards/07`](./standards/07-repo-layout.md).
+
 ---
+
+At session start and on resume, each agent checks its own standards memory against the
+current standards revision using [16.14](./standards/16-working-memory-protocol.md#1614-pointers-and-session-start-standards-sync).
+For concurrent repository work, follow [13.8](./standards/13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work).
 
 ## What this repository is
 
@@ -57,8 +113,10 @@ three", the answer is wrong.
 
 ## Editing `standards/`
 
-- Every file under `standards/` opens with the read-only vendoring header, verbatim. A file
+- Every file under `standards/` carries the read-only vendoring header, verbatim. A file
   without it will be edited downstream by someone who had no way of knowing better.
+  `standards/skills/*/SKILL.md` is the exception to position only: frontmatter is at byte 0,
+  because a harness will not load a skill otherwise, and the header follows immediately.
 - A change to `standards/**` requires a `standards/VERSION` bump and a `CHANGELOG.md` entry.
   The sync PR title is built from `VERSION`; without the bump, downstream sees nothing.
 - Each new `standards/` version gets its own dated `CHANGELOG.md` block. **Never fold a rule
@@ -68,6 +126,18 @@ three", the answer is wrong.
   fifteen that are skimmed.
 - Write rules as assertions in the present tense — "Money is `decimal`" — not as advice.
   Advice invites negotiation in a code review; a rule does not.
+
+## Standards as skills
+
+`standards/skills/` is the agent-facing projection of the numbered files, vendored with them.
+A skill says when to load a standard and the order to apply it. It does not own the rule.
+
+- Change a rule in the numbered file. Change the matching skill in the same commit when its
+  trigger, order of work, or a reminder no longer matches.
+- If they disagree, the numbered file wins and the skill is the defect.
+- Do not add a standards markdown file without a skill. The integrity check rejects the gap.
+- Do not paste a second copy of a rule under `standards/skills/`. The database review baseline
+  stays the only detection procedure, reached through its own skill.
 
 ## Editing `templates/`
 
@@ -90,8 +160,15 @@ they may contain placeholders and instructions to the reader. Mark placeholders 
   (merged or abandoned with a reason), and only then remove the worktree and prune.
   Scratch goes to `${dev-root}/.temp/<task>/` and is deleted when finished (standard 14.4). A
   worktree is a sibling of the base checkout — `<repo>/root/` and `<repo>/<worktree-name>/` sit
-  beside each other inside the repository folder (standard 10). The `.claude/` directory holds
+  beside each other inside the repository folder (standard 10). `root/` stays on the remote's
+  default branch (`main` or `master`); do not switch it. Sync `root/` with `origin` before any
+  create, read, update, or delete (10.9). Explore the repository from `root/` only, unless the
+  task names a worktree or is about the worktrees themselves (10.10). The `.claude/` directory holds
   only what the vendor harness requires (`settings.local.json`, per-repo `commands/`, `agents/`).
+- **When the team's board or coordination tool is unreachable**, shared job status is the file
+  handover in standard 16.12: `context.md`, `todo/`, and `done/` in a durable shared location.
+  Chat and private memory are not that handover. Sync it back onto the board when the board
+  returns, and record the sync.
 - **Record known contradictions between planning documents** rather than silently resolving
   one in favour of the other. The contradiction is information.
 

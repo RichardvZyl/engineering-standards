@@ -22,31 +22,34 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | Path | Synced downstream? | Purpose |
 |---|---|---|
 | `standards/` | **Yes** — the synced set | The conventions themselves. Read-only in consuming repos. |
+| `standards/skills/` | **Yes** — inside `standards/` | Agent-skill projection. The numbered file stays the rule. |
 | `templates/` | No — seeded once | Starting points a repo edits and owns: `AGENTS.md`, ADR scaffolding, domain-doc template, PR template. Optional AI-tooling notes under `templates/docs/ai/` (APM, agentrc, AGT, Perseus/Vault) — suggestions, not conventions. |
-| `scripts/` | No | `Sync-Standards.ps1` · `Test-NoProprietaryLeak.ps1` · `Test-StandardsIntegrity.ps1` |
+| `branch-location-guard/` | No — copied per repo | Fail-closed `.githooks/` enforcing Branching location (`BRANCH_GUARD_BASE`); see its `ROLLOUT.md`. |
+| `scripts/` | No | `Sync-Standards.ps1` · `Test-NoProprietaryLeak.ps1` · `Test-StandardsIntegrity.ps1` · `Link-StandardsSkills.ps1` |
 | `.github/workflows/` | `standards-sync.yml` only | Sync opens the drift PR downstream; verify runs here. |
 
 ### The standards set
 
 | File | Owns |
 |---|---|
-| `00-response-and-collaboration.md` | How an assistant should answer: density not brevity, where to go wide, what is never decided silently |
+| `00-response-and-collaboration.md` | How an assistant should answer; **Conventions first** before any other work |
 | `01-architecture-defaults.md` | Multi-tenancy, read/write separation, result types, idempotency for money, contention |
 | `02-database-standards.md` | The database **rules** — exact types, tenant predicate, isolation, SARGability, indexing, scale, migrations |
-| `03-engineering-hygiene.md` | Style by configuration, git (including stacked PR containment order), secrets, compliance, tests, dependencies |
+| `03-engineering-hygiene.md` | Style by configuration, git (no stray branches; stacked PR order), secrets, compliance, tests, dependencies |
 | `04-documentation-layout.md` | Where docs live and which file owns what, and **planning item identifiers** |
 | `05-decision-records.md` | ADR format; required by cost to reverse, not by importance |
 | `06-review-standards.md` | The two review axes, kept deliberately unmerged |
 | `07-repo-layout.md` | Directory shape, naming, and the conventions/context division |
 | `08-keeping-documents-current.md` | What closing something obliges: the surfaces to sync, the stale-reference sweep, the debt marker |
 | `09-durable-references.md` | What may be written down: never an absolute path, never a volatile number |
-| `10-repository-and-worktree-layout.md` | The base checkout named `root`, worktrees as siblings, `fully-merged` integration tip (create when missing), and never working on the base |
+| `10-repository-and-worktree-layout.md` | `root` + sibling worktrees, `fully-merged`, never work on the base; **No stray branches** (10.10) |
 | `11-evidence-and-verification.md` | What counts as proof: the right harness, rename before absence, a bind is not reachability |
 | `12-data-handling-and-boundaries.md` | Open databases, interoperability boundaries, line-ending policy, and where secrets may not go |
 | `13-concurrent-agents-and-working-memory.md` | Single writer per file, whole-file writes, and why a snapshot is not working memory |
 | `14-agent-working-directories-and-file-placement.md` | Where an agent puts things: links into `agents/`, keepables in a worktree, scratch in `.temp/` |
 | `15-workflow-and-plan-pair.md` | Recurring work produces a workflow **and** a plan, and the workflow never references the plan |
-| `16-working-memory-protocol.md` | Three working-memory surfaces and the ordered rule that picks one; a snapshot is not working memory |
+| `16-working-memory-protocol.md` | Three working-memory surfaces and the ordered rule that picks one; a snapshot is not working memory; file handover when the team's board is unreachable |
+| `17-agent-execution.md` | Rules live in files the work is checked against; script-first; completion by notice; detached work survives a disconnect |
 | `18-deploy-artifacts-are-not-source.md` | Published runtime trees are release snapshots, not editable repos; publish-only path from `fully-merged` |
 
 ### The scripts
@@ -58,6 +61,16 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | `Test-StandardsIntegrity.ps1` | Vendoring header on every standard, valid semver, resolvable relative links, ADR index consistency. |
 
 ---
+
+## Agent skills
+
+[`standards/skills/`](standards/skills/README.md) is the same conventions in the form a harness
+loads on demand. One skill per standards file, plus the router
+[`apply-engineering-standards`](standards/skills/apply-engineering-standards/SKILL.md).
+The harness indexes each description. On a match it loads that skill, and the skill's first
+step is to read the numbered file. If they disagree, the numbered file wins.
+
+Link the directories into the harness. Do not copy them.
 
 ## Using it
 

@@ -22,6 +22,11 @@ mechanical checks are automated.
 
 ## Git
 
+- **No stray branches.** Trunk-only repositories never get non-default branches from an agent,
+  even when a ruleset bypass or admin role would allow it. Everywhere else, branches exist only
+  as linked worktrees beside `root/` (and `fully-merged`); no parking branches. Exceptions only
+  from the sole exception authorizer named in `AGENTS.md`, given directly — not relayed. Full
+  rule: [`10`](./10-repository-and-worktree-layout.md) §10.12.
 - **Trunk-based, with short-lived branches.** A branch that lives long enough to need a merge
   strategy has become a fork.
 - **Small, reviewable commits with a message that says why.** The diff already says what. The
@@ -50,6 +55,20 @@ mechanical checks are automated.
   history that cannot be cleanly reverted, **and** unique work on an upper branch falling
   off because the branch was closed, abandoned after a conflicted retarget, or never
   rebased onto the tip.
+- **Preserve ancestry and prune after every completed PR.** Use a merge commit for
+  a PR into the default branch when work has been integrated on another branch.
+  After the merge, fetch the remote default branch and confirm every commit from
+  the PR head is reachable from it. Check superseded open PRs the same way and
+  close those whose full heads are reachable. Keep open PRs with unique commits.
+  Before deleting a completed PR branch, recheck its current remote tip against
+  the default branch and check whether any open PR or active session needs it.
+  Retarget dependent PRs before removing their base. Keep the default branch,
+  integration branch, and other permanent refs. Record the verified tip, remove
+  only clean completed worktrees, then run `git worktree prune` under the safeguards
+  in [standard 10](./10-repository-and-worktree-layout.md). Safely delete eligible
+  local branches with `git branch -d` and remote branches with a ref update that
+  checks the expected tip, then fetch with prune. Leave dirty worktrees, moved
+  refs, unique commits, and unresolved dependencies in place and report them.
 - **Resolve every stash before the session ends.** A parked stash is uncommitted work.
   Inspect first with `git stash show --include-untracked --stat`; a stash holding only
   git-ignored local files can be popped and dropped.
@@ -58,7 +77,11 @@ mechanical checks are automated.
   `commit`, `checkout` — and an agent reached through a sandbox frequently cannot clear the
   lock. A worktree carries its own index and HEAD against the same object store, so the
   collision cannot arise: from the base checkout run `git worktree add ../<worktree-name> -b <branch>
-  origin/<default>`, work there, push, `git worktree remove` once merged. The worktree sits
+  origin/<default>`, work there, push, `git worktree remove` once merged. That add does not
+  switch the branch checked out in `root/`; `git switch` and `git checkout -b` in the base are
+  forbidden (standard 10). Sync `root/` with `origin` before any create, read, update, or delete
+  (standard 10.9). When exploring the repository, read `root/` only, unless the task names a
+  worktree or is about the worktrees themselves (standard 10.10). The worktree sits
   beside the base — `<repo>/<worktree-name>/` next to `<repo>/root/`, both direct
   children of the repository folder — never under `.agents/worktrees/`. It also keeps a
   human's in-progress work out of an agent's commit, and lets two agents hold the same
