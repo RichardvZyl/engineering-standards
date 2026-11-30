@@ -50,6 +50,7 @@ whatever else you load.
 | Where an agent file should land | [`agent-file-placement`](../agent-file-placement/SKILL.md) | [`14-agent-working-directories-and-file-placement.md`](../../14-agent-working-directories-and-file-placement.md) |
 | Work that will happen again | [`workflow-and-plan`](../workflow-and-plan/SKILL.md) | [`15-workflow-and-plan-pair.md`](../../15-workflow-and-plan-pair.md) |
 | Writing a fact for a later session | [`working-memory`](../working-memory/SKILL.md) | [`16-working-memory-protocol.md`](../../16-working-memory-protocol.md) |
+| Agent execution, script-first work, completion, detachment | [`agent-execution`](../agent-execution/SKILL.md) | [`17-agent-execution.md`](../../17-agent-execution.md) |
 | Publish, or a deploy tree that looks like source | [`deploy-artifacts`](../deploy-artifacts/SKILL.md) | [`18-deploy-artifacts-are-not-source.md`](../../18-deploy-artifacts-are-not-source.md) |
 
 One skill per standards file outside `standards/skills/`. If a file there has no row,

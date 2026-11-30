@@ -33,7 +33,7 @@ Load those only when their descriptions match the task. Do not load the rest of 
 ## Apply, in this order
 
 1. Style is settled by configuration. Do not review brace placement. Where the build can enforce a rule, it does.
-2. Trunk-based, short-lived branches, and no stray branches. On a trunk-only repository, never create a non-default branch, even when a bypass or admin role would allow it. Everywhere else, a branch exists only as a linked worktree beside root (and fully-merged). No parking branch. The full rule is repository-worktrees, section 10.10. Exceptions only as Conventions first allows.
+2. Trunk-based, short-lived branches, and no stray branches. On a trunk-only repository, never create a non-default branch, even when a bypass or admin role would allow it. Everywhere else, a branch exists only as a linked worktree beside root (and fully-merged). No parking branch. The full rule is repository-worktrees, section 10.12. Exceptions only as Conventions first allows.
 3. Commits are small, green before commit (not merely before merge), and the message says why and cites the planning identifier.
 4. Incomplete work ships behind a flag, not on a long-lived branch. Follow the stacked-PR containment order in the standard: upper PR bases the branch below, merge oldest-first, do not drop unique commits.
 5. No secret is committed, in any form, on any branch. Environment-specific configuration comes from the environment.

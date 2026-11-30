@@ -2,9 +2,8 @@
 
 ## Branching location
 
-<<<<<<< HEAD
 Branching is ONLY allowed from a git repo under E:\Development\repositories\RichardvZyl, and ONLY as a new worktree next to that repo's root\ (E:\Development\repositories\RichardvZyl\{repo}\{new-worktree}). Never branch inside root\ itself, never branch anywhere else.
-=======
+
 Commits and pushes are allowed only from a linked worktree at
 `${BRANCH_GUARD_BASE}/<repo>/<worktree>`. Never from `${BRANCH_GUARD_BASE}/<repo>/root`,
 never outside `${BRANCH_GUARD_BASE}`. Fail closed. `BRANCH_GUARD_BASE` is an environment
@@ -38,7 +37,7 @@ repository (the git repo at the Development folder root), and the drive-root rep
 Context: `grok-bot-workspace` has a "Restrict branch creation to main" ruleset yet still
 accumulated many non-default branches via admin bypass — that must not recur.
 
-**Enforcement:** standard [`10`](./standards/10-repository-and-worktree-layout.md) §10.10;
+**Enforcement:** standard [`10`](./standards/10-repository-and-worktree-layout.md) §10.12;
 local hooks in the branch-location guard package (draft
 [PR #39](https://github.com/RichardvZyl/engineering-standards/pull/39)).
 

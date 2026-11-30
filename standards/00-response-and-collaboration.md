@@ -31,7 +31,7 @@ identity, or tool permission does **not** count.
 
 Project-specific values and the named sole exception authorizer live in `AGENTS.md`; the shared
 how-we-work rules live in [`standards/`](./) ([`07`](./07-repo-layout.md)). Branch and worktree
-placement is [`10`](./10-repository-and-worktree-layout.md) §10.10.
+placement is [`10`](./10-repository-and-worktree-layout.md) §10.12.
 
 ## The rule
 

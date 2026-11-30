@@ -199,7 +199,7 @@ creating non-trunk local branches (meta, path-allowlist, or other non-project co
 repositories) do **not** create `fully-merged` and do **not** run stacked feature-branch
 workflows. Work there stays on the single allowed trunk, or is not done in that repository
 at all. The exemption is policy-driven and generic; it is not a licence to skip
-`fully-merged` on ordinary project repositories. See **10.10**.
+`fully-merged` on ordinary project repositories. See **10.12**.
 
 ## 10.9 Sync with origin before any create, read, update, or delete
 
@@ -246,11 +246,11 @@ A sibling worktree is unmerged work. It is not the repository. Read or change a 
       inside WSL, a VM or a container (10.8).
 - [ ] Every long-running service starts from a merged release build of its repository, not from
       an unmerged worktree or a hand-patched copy (10.8).
-- [ ] No non-default branch exists on a trunk-only (no-branch) repository (10.10).
+- [ ] No non-default branch exists on a trunk-only (no-branch) repository (10.12).
 - [ ] Every feature branch is a linked worktree sibling of `root/` (or `fully-merged`); no
       parking branches (`backup/`, `wip/`, `snapshot/`, `preserve/`, or ad-hoc equivalents).
 
-## 10.10 No stray branches
+## 10.12 No stray branches
 
 **Rule.** Agents do not create branches that the repository's recorded policy forbids, and they
 do not park work on ad-hoc branches outside the Repos layout.

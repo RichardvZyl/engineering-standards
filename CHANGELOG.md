@@ -64,7 +64,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [0.16.0] — 2026-11-26
 
-> **Minor — `standards/VERSION` `0.15.0` → `0.16.0`.** Adds **No stray branches** (10.10) and
+> **Minor — `standards/VERSION` `0.15.0` → `0.16.0`.** Adds **No stray branches** (10.12) and
 > **Conventions first** (00); wire-through in 03 and 07.
 
 ### Added — `standards/`
