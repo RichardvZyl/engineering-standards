@@ -58,6 +58,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 - `standards/03-engineering-hygiene.md` — added "Deletion is recoverable": preferred deletion goes through the platform's recoverable-destruction facility; force-rm is not a default; agent harnesses should block permanent-delete commands and route deletion through a recoverable helper.
 
+## [0.11.0] — 2026-11-17
+
+> **Minor — `standards/VERSION` `0.10.0` → `0.11.0`.** A rule is added. Nothing written under `0.10.0` becomes invalid. Lands after `0.10.0` (standard 17, PR #25); if this PR merges first, swap the two version numbers instead. The review checklist that was 16.12 is now 16.13.
+
+### Added — `standards/`
+
+**File handover when the team's board or coordination tool is unreachable.** Merged into `standards/16-working-memory-protocol.md` as **16.12**, not added as a new file. While the board can be reached, shared job status stays on it. When it is down, agents keep a durable shared handover — `context.md` (goal, where the plan and job status live, a tick list, an update log), `todo/` (one file per open item, with the pointers and a notes section), and `done/` (one file per finished topic; trimming moves detail here and does not delete it). Every open bullet points at its `todo/` file. Thin files are filled in. When the board returns, status is synced back and the sync is recorded; the files stay as the outage record and stop being a second live checklist. No secrets.
+
+Kept by cross-reference rather than restated:
+
+- **16.1** — the board remains a failed *working-memory* surface when it is an unamended snapshot. 16.12 is the substitute for the coordination tool, and that substitute is amended.
+- **13.1 / 13.2** — one writer per handover file (`context.md`, each `todo/` file, each `done/` file) and whole-file rename-into-place. One sentence in 13.1 says the handover is not a shared-write exception. 13.6 is unchanged; 16.13 carries the handover checks.
+- **14.4** — the handover is not scratch and does not go under `.temp/`. One paragraph in 14.4 and a 14.6 checklist line.
+- **16.5** — `done/` follows the existing drain rule (move, do not delete, record why). It is not a second copy of that rule.
+- **04** — an existing planning document stays the source of truth for items it owns; `context.md` points at it.
+- **09, 12, 16.2.2** — no absolute path, no secrets. Cited, not rewritten.
+
 ## [0.10.0] — 2026-11-22
 
 > **Minor — `standards/VERSION` `0.9.0` → `0.10.0`.** Standard `18` is added; standards `03`, `07`, `10`, `11` and `14` gain operational stacked-PR merge-order rules; standard `10` §10.8 adds "no code outside its own repository, ever"; and an A2A-outage recovery exception is recorded for the Grok CLI.
