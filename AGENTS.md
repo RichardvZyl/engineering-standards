@@ -2,7 +2,15 @@
 
 ## Branching location
 
+<<<<<<< HEAD
 Branching is ONLY allowed from a git repo under E:\Development\repositories\RichardvZyl, and ONLY as a new worktree next to that repo's root\ (E:\Development\repositories\RichardvZyl\{repo}\{new-worktree}). Never branch inside root\ itself, never branch anywhere else.
+=======
+Commits and pushes are allowed only from a linked worktree at
+`${BRANCH_GUARD_BASE}/<repo>/<worktree>`. Never from `${BRANCH_GUARD_BASE}/<repo>/root`,
+never outside `${BRANCH_GUARD_BASE}`. Fail closed. `BRANCH_GUARD_BASE` is an environment
+variable with no hardcoded default — if unset, the guard refuses. Enforcement lives in
+[`branch-location-guard/`](./branch-location-guard/) (committed `.githooks/`, activated
+locally via `Install-BranchGuard.ps1 -Apply`; inactive on CI/cloud unless installed).
 
 This file governs work on **`engineering-standards` itself**. It is not the file a consuming
 repo gets; that one is [`templates/AGENTS.md.template`](./templates/AGENTS.md.template).
