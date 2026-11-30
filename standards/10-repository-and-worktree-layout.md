@@ -281,3 +281,26 @@ repositories. Hooks stay dormant until `core.hooksPath` is set locally.
 ## A2A outage recovery exception
 
 All real work goes to A2A peers through the front door. Exception: when A2A is down, bots run the Grok CLI directly (E:\Tools\npm-global\grok.ps1), not through A2A, and only to restore A2A.
+
+## 10.13 Cloud branching during a local server outage
+
+A cloud agent uses the repository's approved local-server health check at the start of
+every new session. Record the result in the session's working memory. The outage exception
+applies when the check confirms that the local server is offline. An unknown result,
+missing cloud access, or an earlier session's result cannot establish an outage. When
+the local server is available, follow the repository's normal local worktree procedure.
+
+Under the outage exception, use a fresh, isolated clone of an eligible repository. Read
+the authoritative remote branch inventory with `git ls-remote --heads origin` and verify
+that the agreed integration base includes the default branch and every published work
+branch tip. Fetch enough history on both sides to prove ancestry with
+`git merge-base --is-ancestor <tip> <base-sha>`, or use an equivalent remote comparison.
+If a tip is missing from the base or ancestry cannot be verified, pause and report the
+gap. Use the exact verified base revision for the session's feature branch. Recheck
+for concurrent changes as required by
+[13.8](./13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work).
+Push only the feature branch and open a pull request targeting the verified base branch.
+
+Trunk-only repositories retain their branch restrictions. Any departure from this
+procedure requires the repository owner's direct authorization under
+[standard 00](./00-response-and-collaboration.md).

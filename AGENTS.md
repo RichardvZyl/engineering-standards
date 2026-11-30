@@ -11,6 +11,10 @@ variable with no hardcoded default — if unset, the guard refuses. Enforcement 
 [`branch-location-guard/`](./branch-location-guard/) (committed `.githooks/`, activated
 locally via `Install-BranchGuard.ps1 -Apply`; inactive on CI/cloud unless installed).
 
+Cloud sessions follow the [local-server outage exception](./standards/10-repository-and-worktree-layout.md#1013-cloud-branching-during-a-local-server-outage).
+Resolve this repository's approved local-server health check through the estate's operator or
+runtime configuration. Direct authorization under the standing rules can cover one session.
+
 This file governs work on **`engineering-standards` itself**. It is not the file a consuming
 repo gets; that one is [`templates/AGENTS.md.template`](./templates/AGENTS.md.template).
 

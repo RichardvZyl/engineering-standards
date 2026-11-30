@@ -52,6 +52,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - Standard `13` requires cloud sessions to account for overlapping repository work and verify
   shared refs before publication. Local sessions use orchestrator assignments where available.
 
+- Standard `10` defines the cloud branching exception during a verified local-server
+  outage, including remote branch ancestry and the pull request publication path.
+
 ## [0.16.1] — 2026-11-27
 
 > **Patch — `standards/VERSION` `0.16.0` → `0.16.1`.** No rule was added, removed, or
