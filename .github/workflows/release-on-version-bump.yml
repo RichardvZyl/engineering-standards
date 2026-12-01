@@ -4,8 +4,10 @@ name: release-on-version-bump
 # branch. The tag is v<VERSION>, annotated, and never rewritten (standard 03).
 # Release notes are the matching dated block from CHANGELOG.md.
 #
-# This workflow runs only in engineering-standards itself. Consuming repos sync
-# standards/; they do not publish this repository's releases.
+# Inert in template-generated and consuming repositories: those sync standards/
+# and must not publish this repository's releases. Enable only for the upstream
+# kit (repository match below) or by setting Actions variable
+# PUBLISH_STANDARDS_RELEASES=true on a deliberate successor upstream.
 
 on:
   push:
@@ -22,12 +24,19 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: release-on-version-bump
-  cancel-in-progress: false
+# No shared concurrency group. GitHub cancels other *pending* runs in a group
+# even when cancel-in-progress is false, which would drop an earlier VERSION
+# bump still waiting behind a newer one. Each tip publishes its own tag; the
+# create step is idempotent per tag.
 
 jobs:
   release:
+    # Default branch only — never publish from a feature branch dispatch.
+    # Upstream-only — template clones keep a different repository full name.
+    if: >
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      && (github.repository == 'RichardvZyl/engineering-standards'
+          || vars.PUBLISH_STANDARDS_RELEASES == 'true')
     runs-on: ubuntu-latest
 
     steps:
@@ -45,6 +54,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           Set-StrictMode -Version Latest
           $ErrorActionPreference = 'Stop'
@@ -94,19 +104,14 @@ jobs:
           }
 
           $tag = "v$version"
-          Write-Host "Head VERSION: $version (tag $tag)"
+          $isPrerelease = $version.Contains('-')
+          Write-Host "Head VERSION: $version (tag $tag; prerelease=$isPrerelease)"
 
           $previous = $null
           if ($env:EVENT_NAME -eq 'push' -and $env:BEFORE_SHA -and $env:BEFORE_SHA -notmatch '^0+$') {
               $previous = (git show "$($env:BEFORE_SHA):$versionPath" 2>$null | Out-String).Trim()
               if (-not $previous) {
                   Write-Host "No standards/VERSION at before-sha $($env:BEFORE_SHA); treating as first publish of this path."
-              }
-          } elseif ($env:EVENT_NAME -eq 'workflow_dispatch') {
-              $previousTag = (git tag -l 'v*' --sort=-v:refname | Select-Object -First 1)
-              if ($previousTag) {
-                  $previous = $previousTag.TrimStart('v')
-                  Write-Host "Manual dispatch: previous published tag tip is $previousTag."
               }
           }
 
@@ -125,6 +130,23 @@ jobs:
                   throw "standards/VERSION moved from $previous to $version, which is not an increase."
               }
               Write-Host "VERSION bump: $previous → $version"
+          } elseif ($env:EVENT_NAME -eq 'workflow_dispatch') {
+              # Manual backfill: publish the current VERSION's release if the GitHub
+              # Release is missing, even when the annotated tag already exists.
+              $releaseExists = $false
+              try {
+                  gh release view $tag 2>$null | Out-Null
+                  if ($LASTEXITCODE -eq 0) { $releaseExists = $true }
+              } catch {
+                  $releaseExists = $false
+              }
+              if ($releaseExists) {
+                  Write-Host "Release $tag already exists. Nothing to backfill."
+                  Write-OutputVar 'should_release' 'false'
+                  Write-OutputVar 'reason' 'release-exists'
+                  exit 0
+              }
+              Write-Host "Manual dispatch: will publish $tag if notes and tag checks pass."
           } else {
               Write-Host "No previous VERSION available to compare; publishing $version if absent."
           }
@@ -160,6 +182,8 @@ jobs:
           Write-OutputVar 'tag' $tag
           Write-OutputVar 'title' $title
           Write-OutputVar 'notes' $notes
+          Write-OutputVar 'prerelease' ($(if ($isPrerelease) { 'true' } else { 'false' }))
+          Write-OutputVar 'allow_existing_tag' ($(if ($env:EVENT_NAME -eq 'workflow_dispatch') { 'true' } else { 'false' }))
           Write-OutputVar 'dry_run' ($(if ($env:DRY_RUN -eq 'true') { 'true' } else { 'false' }))
           Write-Host "Planned release: $title"
 
@@ -175,8 +199,11 @@ jobs:
           TITLE: ${{ steps.plan.outputs.title }}
           NOTES: ${{ steps.plan.outputs.notes }}
           VERSION: ${{ steps.plan.outputs.version }}
+          PRERELEASE: ${{ steps.plan.outputs.prerelease }}
+          ALLOW_EXISTING_TAG: ${{ steps.plan.outputs.allow_existing_tag }}
           DRY_RUN: ${{ steps.plan.outputs.dry_run }}
           HEAD_SHA: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
 
@@ -185,9 +212,10 @@ jobs:
 
           if [ "$DRY_RUN" = "true" ]; then
             echo "Dry run — would publish:"
-            echo "  tag:    $TAG"
-            echo "  target: $HEAD_SHA"
-            echo "  title:  $TITLE"
+            echo "  tag:        $TAG"
+            echo "  target:     $HEAD_SHA"
+            echo "  title:      $TITLE"
+            echo "  prerelease: $PRERELEASE"
             echo "----- notes -----"
             cat "$notes_file"
             exit 0
@@ -202,11 +230,26 @@ jobs:
           if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
             git fetch --no-tags origin "refs/tags/${TAG}:refs/tags/${TAG}"
             existing="$(git rev-list -n 1 "refs/tags/${TAG}")"
-            if [ "$existing" != "$HEAD_SHA" ]; then
+            if [ "$existing" = "$HEAD_SHA" ]; then
+              echo "Tag ${TAG} already points at ${HEAD_SHA}."
+            elif [ "$ALLOW_EXISTING_TAG" = "true" ]; then
+              # Manual backfill: keep the immutable tag, but only if it is on the
+              # default branch and carries the VERSION we are publishing.
+              git fetch origin "refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+              if ! git merge-base --is-ancestor "$existing" "origin/${DEFAULT_BRANCH}"; then
+                echo "::error::${TAG} (${existing}) is not an ancestor of origin/${DEFAULT_BRANCH}. Refusing backfill."
+                exit 1
+              fi
+              tag_version="$(git show "${TAG}:standards/VERSION" | tr -d '[:space:]')"
+              if [ "$tag_version" != "$VERSION" ]; then
+                echo "::error::${TAG} carries standards/VERSION=${tag_version}, expected ${VERSION}."
+                exit 1
+              fi
+              echo "Backfill: reusing immutable tag ${TAG} at ${existing}."
+            else
               echo "::error::${TAG} already points at ${existing}, not ${HEAD_SHA}. Refusing to move a published tag (standard 03)."
               exit 1
             fi
-            echo "Tag ${TAG} already points at ${HEAD_SHA}."
           else
             # Annotated tag, matching the historical v0.3–v0.17 style.
             git config user.name "github-actions[bot]"
@@ -216,9 +259,11 @@ jobs:
             echo "Pushed annotated tag ${TAG} → ${HEAD_SHA}"
           fi
 
-          gh release create "$TAG" \
-            --verify-tag \
-            --title "$TITLE" \
-            --notes-file "$notes_file"
+          release_args=(--verify-tag --title "$TITLE" --notes-file "$notes_file")
+          if [ "$PRERELEASE" = "true" ]; then
+            release_args+=(--prerelease)
+          fi
+
+          gh release create "$TAG" "${release_args[@]}"
 
           echo "Published https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"

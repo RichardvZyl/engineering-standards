@@ -16,9 +16,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ### Added — repository (not vendored; `standards/VERSION` unchanged)
 
 - **`.github/workflows/release-on-version-bump.yml`:** on every `standards/VERSION`
-  increase that reaches `main`, publish an annotated `v<VERSION>` tag and a GitHub
-  Release whose notes are the matching `CHANGELOG.md` block. Never moves an existing
-  tag or release. Manual `workflow_dispatch` supports a dry run.
+  increase that reaches the default branch, publish an annotated `v<VERSION>` tag and
+  a GitHub Release whose notes are the matching `CHANGELOG.md` block. Runs only on
+  the default branch and only in this upstream kit (or when Actions variable
+  `PUBLISH_STANDARDS_RELEASES=true` is set), so template clones stay inert. Never
+  moves an existing tag or release; marks pre-release versions with GitHub's
+  prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
+  existing tag and supports a dry run.
 
 ## [0.17.0] — 2026-11-30
 
