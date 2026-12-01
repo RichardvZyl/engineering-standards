@@ -11,7 +11,8 @@ name: release-on-version-bump
 
 on:
   push:
-    branches: [main]
+    # No branch filter here: the job `if` keeps publication on the repository
+    # default branch (main, master, or whatever the successor upstream uses).
     paths:
       - 'standards/VERSION'
   workflow_dispatch:
@@ -104,7 +105,10 @@ jobs:
           }
 
           $tag = "v$version"
-          $isPrerelease = $version.Contains('-')
+          # Pre-release is only the '-' segment on the core. Build metadata (+...) may
+          # contain hyphens and must not flip a stable release to GitHub prerelease.
+          $versionCore = ($version -split '\+', 2)[0]
+          $isPrerelease = $versionCore.Contains('-')
           Write-Host "Head VERSION: $version (tag $tag; prerelease=$isPrerelease)"
 
           $previous = $null
@@ -210,21 +214,13 @@ jobs:
           notes_file="$(mktemp)"
           printf '%s' "$NOTES" > "$notes_file"
 
-          if [ "$DRY_RUN" = "true" ]; then
-            echo "Dry run — would publish:"
-            echo "  tag:        $TAG"
-            echo "  target:     $HEAD_SHA"
-            echo "  title:      $TITLE"
-            echo "  prerelease: $PRERELEASE"
-            echo "----- notes -----"
-            cat "$notes_file"
-            exit 0
-          fi
-
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists. Leaving it unchanged."
             exit 0
           fi
+
+          target_sha="$HEAD_SHA"
+          tag_action="create"
 
           # Prefer the remote tag: a local-only view can miss a tag another runner pushed.
           if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
@@ -232,6 +228,8 @@ jobs:
             existing="$(git rev-list -n 1 "refs/tags/${TAG}")"
             if [ "$existing" = "$HEAD_SHA" ]; then
               echo "Tag ${TAG} already points at ${HEAD_SHA}."
+              tag_action="reuse"
+              target_sha="$existing"
             elif [ "$ALLOW_EXISTING_TAG" = "true" ]; then
               # Manual backfill: keep the immutable tag, but only if it is on the
               # default branch and carries the VERSION we are publishing.
@@ -246,11 +244,27 @@ jobs:
                 exit 1
               fi
               echo "Backfill: reusing immutable tag ${TAG} at ${existing}."
+              tag_action="reuse"
+              target_sha="$existing"
             else
               echo "::error::${TAG} already points at ${existing}, not ${HEAD_SHA}. Refusing to move a published tag (standard 03)."
               exit 1
             fi
-          else
+          fi
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run — would publish:"
+            echo "  tag:        $TAG"
+            echo "  target:     $target_sha"
+            echo "  tag_action: $tag_action"
+            echo "  title:      $TITLE"
+            echo "  prerelease: $PRERELEASE"
+            echo "----- notes -----"
+            cat "$notes_file"
+            exit 0
+          fi
+
+          if [ "$tag_action" = "create" ]; then
             # Annotated tag, matching the historical v0.3–v0.17 style.
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
