@@ -13,7 +13,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
-Nothing yet.
+### Added — repository (not vendored; `standards/VERSION` unchanged)
+
+- **`.github/workflows/release-on-version-bump.yml`:** on every `standards/VERSION`
+  increase that reaches `main`, publish an annotated `v<VERSION>` tag and a GitHub
+  Release whose notes are the matching `CHANGELOG.md` block. Never moves an existing
+  tag or release. Manual `workflow_dispatch` supports a dry run.
 
 ## [0.17.0] — 2026-11-30
 
