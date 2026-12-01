@@ -13,36 +13,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
-### Added — repository (not vendored; `standards/VERSION` unchanged)
-
-- **`branch-location-guard/`:** shareable fail-closed git hooks enforcing Branching
-  location via original `Get-Decision` (outside-base, wrong-depth, root leaf,
-  git-dir==common-dir; original reason strings; `-Hook`; undecidable fail-closed;
-  `BRANCH_GUARD_BASE` only; `BRANCH_GUARD_MODE` enforce|log|no-branch;
-  `BRANCH_GUARD_ROOT_NAME`; original `BRANCH_GUARD_LOG` shape; WSL translation; POSIX
-  fallback; pre-push `cat >/dev/null`; `Install-BranchGuard.ps1` with
-  `.prev-YYYYMMDD` keep / `.pre-branch-guard` restore; GitHub audit; original five
-  Pester cases + extensions; `ROLLOUT.md`). Hooks dormant until local
-  `core.hooksPath=.githooks`.
-- **`AGENTS.md`:** Branching location rule pointing at the guard package (env-var base,
-  no hardcoded drive path).
-
-### Fixed — repository (not vendored; `standards/VERSION` unchanged)
-
-- **`.github/workflows/standards-sync.yml` template:** the push step used
-  `git push --force-with-lease` against a `standards-sync` ref the checkout never fetched, so
-  every run after the first was rejected and downstream copies stopped receiving sync PRs.
-  Each version now gets its own branch, `standards-sync-<to-version>`, pushed once and never
-  force-pushed, so the workflow no longer rewrites published history (standard 03). A rerun
-  for the same version reuses the branch and fails if its `standards/` differs. A closed PR
-  for that version is not reopened. A newer version's PR closes the older open sync PR and
-  keeps its branch. A `concurrency` group stops two runs racing to create the same branch.
-- **`.github/workflows/standards-sync.yml` template:** the checkout now pins
-  `ref: ${{ github.event.repository.default_branch }}`. A manual dispatch from a feature branch
-  used to build `standards-sync` from that branch, so the standards-only sync PR carried its
-  unrelated commits.
+Nothing yet.
 
 ## [0.17.0] — 2026-11-30
+
+> **Minor — `standards/VERSION` `0.16.1` → `0.17.0`.** Rules are added for session-long
+> standards upholding, pointer-based standards sync, concurrent cloud work, the cloud
+> branching outage path, and PR ancestry/prune discipline. Repository packaging that
+> already shipped beside these versions (branch-location guard; standards-sync push
+> safety) is recorded here so the GitHub release for `v0.17.0` matches what `main`
+> carries. Nothing written under `0.16.1` becomes invalid.
 
 ### Added — `standards/`
 
@@ -58,6 +38,35 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - Standards `03` and `10` require branching from the verified integration tip,
   preserving commit ancestry through a default-branch PR, and safely pruning
   completed and superseded PRs.
+
+### Added — repository (not vendored; `standards/VERSION` unchanged by these items)
+
+- **`branch-location-guard/`:** shareable fail-closed git hooks enforcing Branching
+  location via original `Get-Decision` (outside-base, wrong-depth, root leaf,
+  git-dir==common-dir; original reason strings; `-Hook`; undecidable fail-closed;
+  `BRANCH_GUARD_BASE` only; `BRANCH_GUARD_MODE` enforce|log|no-branch;
+  `BRANCH_GUARD_ROOT_NAME`; original `BRANCH_GUARD_LOG` shape; WSL translation; POSIX
+  fallback; pre-push `cat >/dev/null`; `Install-BranchGuard.ps1` with
+  `.prev-YYYYMMDD` keep / `.pre-branch-guard` restore; GitHub audit; original five
+  Pester cases + extensions; `ROLLOUT.md`). Hooks dormant until local
+  `core.hooksPath=.githooks`.
+- **`AGENTS.md`:** Branching location rule pointing at the guard package (env-var base,
+  no hardcoded drive path).
+
+### Fixed — repository (not vendored; `standards/VERSION` unchanged by these items)
+
+- **`.github/workflows/standards-sync.yml` template:** the push step used
+  `git push --force-with-lease` against a `standards-sync` ref the checkout never fetched, so
+  every run after the first was rejected and downstream copies stopped receiving sync PRs.
+  Each version now gets its own branch, `standards-sync-<to-version>`, pushed once and never
+  force-pushed, so the workflow no longer rewrites published history (standard 03). A rerun
+  for the same version reuses the branch and fails if its `standards/` differs. A closed PR
+  for that version is not reopened. A newer version's PR closes the older open sync PR and
+  keeps its branch. A `concurrency` group stops two runs racing to create the same branch.
+- **`.github/workflows/standards-sync.yml` template:** the checkout now pins
+  `ref: ${{ github.event.repository.default_branch }}`. A manual dispatch from a feature branch
+  used to build `standards-sync` from that branch, so the standards-only sync PR carried its
+  unrelated commits.
 
 ## [0.16.1] — 2026-11-27
 
