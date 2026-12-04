@@ -42,6 +42,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   used to build `standards-sync` from that branch, so the standards-only sync PR carried its
   unrelated commits.
 
+## [0.18.0] — 2026-12-05
+
+### Added — standards (vendored; `standards/VERSION` `0.17.0` → `0.18.0`)
+
+- **`standards/19-git-strategy-and-agent-guardrails.md`:** loss-proof Git operating model across
+  cloud remotes, agent execution hosts, and developer workstations; worker command allowlist and
+  hard-blocked commands; mandatory global Git safety configuration (`gc.pruneExpire`,
+  `gc.reflogExpire`, `gc.reflogExpireUnreachable`, `pull.ff`, `fetch.prune`, `core.autocrlf`);
+  isolated sibling worktrees with single serialized integrator; and the 6-step safe convergence
+  playbook.
+- **`standards/skills/git-strategy-and-agent-guardrails/SKILL.md`:** agent skill projection for
+  Standard 19, indexed in `standards/skills/README.md` and `apply-engineering-standards`.
+
+### Added — repository (not vendored)
+
+- **`git-governance/`:** drop-in enforcement scripts (`agent-git-guard.sh`, `agent-worktree.sh`,
+  `integrator-gate.sh`, `gh-protect-master.sh`, `git-converge-audit.sh`,
+  `Invoke-GitConvergeAudit.ps1`, `git-legacy-converge.sh`, `Invoke-GitLegacyConverge.ps1`),
+  `.gitattributes`, and `README.md`, scrubbed for public publication and aligned with Standard 10
+  sibling worktree layout.
+
 ## [0.17.0] — 2026-11-30
 
 ### Added — `standards/`
