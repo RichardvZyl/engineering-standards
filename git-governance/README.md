@@ -8,6 +8,8 @@ Drop-in scripts enforcing **Standard 19 ([`standards/19-git-strategy-and-agent-g
 | :--- | :--- | :--- |
 | `scripts/git-converge-audit.sh` | POSIX / Agent host | Read-only-by-default multi-repo audit, global safety config installer, verified `--all` `.bundle` backups, and safe `-d` merged branch cleanup |
 | `scripts/Invoke-GitConvergeAudit.ps1` | Windows Workstation (PowerShell) | Windows equivalent with native `-WhatIf` support |
+| `scripts/git-legacy-converge.sh` | POSIX / Agent host | Dry-run-by-default one-time legacy convergence helper (`audit`, `rescue`, `archive-wip`, `prune-merged`) |
+| `scripts/Invoke-GitLegacyConverge.ps1` | Windows Workstation (PowerShell) | Windows PowerShell companion for legacy convergence (`Audit`, `Rescue`, `ArchiveWip`, `PruneMerged`) |
 | `scripts/agent-git-guard.sh` | Agent runner `PATH` | Hardened allowlist `git` wrapper blocking destructive commands, hook bypasses, `-c` config injection, and direct trunk mutations |
 | `scripts/agent-worktree.sh` | Orchestrator | `flock`-serialized `spawn`, `list`, `teardown`, and `archive-teardown` for isolated `agent/{role}/{task-id}` sibling worktrees |
 | `scripts/integrator-gate.sh` | Integrator | Single-authority `flock`-serialized rebase, build/test verification, and PR squash-merge (`--mode pr`) or FF push (`--mode direct`) |

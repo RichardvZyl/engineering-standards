@@ -59,8 +59,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 - **`git-governance/`:** drop-in enforcement scripts (`agent-git-guard.sh`, `agent-worktree.sh`,
   `integrator-gate.sh`, `gh-protect-master.sh`, `git-converge-audit.sh`,
-  `Invoke-GitConvergeAudit.ps1`), `.gitattributes`, and `README.md`, scrubbed for public
-  publication and aligned with Standard 10 sibling worktree layout.
+  `Invoke-GitConvergeAudit.ps1`, `git-legacy-converge.sh`, `Invoke-GitLegacyConverge.ps1`),
+  `.gitattributes`, and `README.md`, scrubbed for public publication and aligned with Standard 10
+  sibling worktree layout.
 
 ## [0.17.0] — 2026-11-30
 
