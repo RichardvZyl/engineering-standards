@@ -18,6 +18,8 @@ reads its result.**
 
 ## 17.1 Rules live in files the work is checked against
 
+Agent role and delegation requirements are defined by standard [`00`](./00-response-and-collaboration.md#agents-manage-and-route-work).
+
 **Rule.** A rule an agent must follow is written in a file the work is checked against. A
 conversation is not that file. A memory is not that file.
 

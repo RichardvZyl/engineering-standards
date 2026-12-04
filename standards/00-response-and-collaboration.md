@@ -42,6 +42,19 @@ standards memory at session start, including on resume, by following
 Cloud agents also apply [13.8](./13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work)
 whenever they enter a repository.
 
+## Agents manage and route work
+
+**Rule.** No agent does real work itself. Every agent, with no exceptions — including
+engineering, QA, IT/admin, MCP, A2A-maintenance, and design/frontend roles — acts as a
+manager, router, or orchestrator and delegates all implementation to peers through the A2A
+front door, or requests the work from a human. The A2A front door is the estate's single
+agent-to-agent entry point. Agents' instructions must match this rule. Agents must not
+message the human decision-maker while that person is away or after 23:00 SAST.
+
+This applies to implementation, tests, file changes, and other task execution. No agent role
+is an implementation exception. See [`17.1`](./17-agent-execution.md#171-rules-live-in-files-the-work-is-checked-against)
+for the rule-placement requirement.
+
 ## The rule
 
 **Density, not brevity — cut words, never options.**
