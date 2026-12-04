@@ -42,6 +42,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   used to build `standards-sync` from that branch, so the standards-only sync PR carried its
   unrelated commits.
 
+## [0.18.0] — 2026-12-04
+
+### Added — `standards/`
+
+- Standard `00` requires every agent to act as a manager, router, or orchestrator and delegate
+  implementation through the A2A front door, with no role exceptions; agent instructions must
+  match, and agents must respect the human decision-maker's away status and quiet hours.
+- Standard `17.1` points to standard `00` for role and delegation requirements.
+- The `response-and-collaboration` and `agent-execution` skills route agents to the manager-only
+  rule in standard `00`.
+
 ## [0.17.0] — 2026-11-30
 
 ### Added — `standards/`

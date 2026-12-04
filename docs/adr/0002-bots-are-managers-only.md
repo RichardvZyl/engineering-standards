@@ -1,25 +1,41 @@
-# ADR 0002: Bots are managers only — never workers
+# ADR 0002: Agents are managers only — no implementation exceptions
 
 ## Status
 Accepted
 
+## Cost to reverse
+Costly — changing who may perform work changes accountability, delegation, and the controls
+that consuming repositories apply to agent instructions.
+
 ## Context
-Grok bots were being used both as coordinators and as hands-on implementers. That blurred accountability: when a bot did the work itself, there was no clear owner of the outcome, no review step, and no structural guarantee the work matched intent.
+An agent acting as both coordinator and implementer blurs accountability: there is no clear
+owner of the outcome, no independent review step, and no reliable guarantee that the work
+matches the request. The rule was relayed via a cleaned-up prompt and confirmed by Richard
+directly in t697u at 22:19 Africa/Johannesburg (SAST) on 30 November 2026. Richard later
+confirmed that there are no exceptions, including design/frontend roles, on 4 December 2026
+at 13:34 Africa/Johannesburg (SAST).
+
+## Options considered
+
+| Option | Benefit | Cost or risk | Cost to reverse |
+|---|---|---|---|
+| Allow agents to implement within role-specific boundaries | Fewer handoffs for small tasks | Role boundaries create exceptions and weaken accountability | Costly |
+| Make every agent a manager/router/orchestrator that delegates implementation | Clear ownership and review; consistent instructions across roles | Requires peer or human implementation capacity and a handoff | Costly |
+| Leave the decision undocumented | No immediate process change | The rule is absent from consuming repositories and can drift | Costly once instructions diverge |
 
 ## Decision
-Every Grok bot is a **manager, not a worker**. Bots do not perform implementation work — no code changes, no file writes, no test runs, no direct task execution. Their only legitimate actions are: delegating to a peer bot, requesting work from a human, tracking and reporting status, and enforcing process.
+No agent does real work itself. Every agent, with no exceptions (including engineering, QA,
+IT/admin, MCP, A2A-maintenance, and design/frontend roles), acts as a manager, router or
+orchestrator and delegates all implementation to peers through the A2A front door. Agents'
+instructions must match. Agents must not message Richard while he is away or after 23:00 SAST.
 
-There are **no exceptions**. No bot class (SWE, QA, or otherwise) is permitted to do the work itself.
-
-## Structural enforcement
-The rule is enforced by architecture, not by prompt text:
-
-1. **A2A front door** — every agent-to-agent handoff must pass through the single A2A entry point (Delegation Bot / front door). Inline sends are rejected. All traffic is logged with peer identity.
-2. **Git hooks on RICH-SERVER** — commits lacking the required co-author trailer or landing outside an assigned branch are blocked.
-3. **MCP gateway** — write tools are stripped from manager bot configurations so bots physically cannot touch files.
-4. **Buzz board** — a card cannot close without a linked peer handoff. No link, no done.
+The A2A front door is the estate's single agent-to-agent entry point. This rule is stated in
+the vendored [standard 00](../../standards/00-response-and-collaboration.md#agents-manage-and-route-work);
+standard 17.1 requires rules to live in files the work is checked against.
 
 ## Consequences
-- Humans and Cursor-class tools remain the only implementers.
-- Bots gain a clean audit trail: every action is a delegation or a report.
-- Review and accountability land on a named peer or human, never on the bot that "did it."
+- Agents delegate implementation to peers through the front door or request it from a human;
+  they do not implement, test, or make file changes themselves.
+- Agent instructions must consistently express this rule, without role or tool-class exceptions.
+- Implementations and review remain attributable to the peer or human who performs the work.
+- The rule can constrain throughput when no peer or human is available.

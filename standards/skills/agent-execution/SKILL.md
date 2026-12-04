@@ -18,3 +18,5 @@ metadata:
 
 Read the applicable section of [standard 17](../../17-agent-execution.md) before choosing
 how to execute work or report completion.
+
+For role and delegation requirements, follow standard [00](../../00-response-and-collaboration.md#agents-manage-and-route-work).
