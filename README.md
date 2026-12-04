@@ -25,6 +25,7 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | `standards/skills/` | **Yes** — inside `standards/` | Agent-skill projection. The numbered file stays the rule. |
 | `templates/` | No — seeded once | Starting points a repo edits and owns: `AGENTS.md`, ADR scaffolding, domain-doc template, PR template. Optional AI-tooling notes under `templates/docs/ai/` (APM, agentrc, AGT, Perseus/Vault) — suggestions, not conventions. |
 | `branch-location-guard/` | No — copied per repo | Fail-closed `.githooks/` enforcing Branching location (`BRANCH_GUARD_BASE`); see its `ROLLOUT.md`. |
+| `git-governance/` | No — installed per host | Drop-in Bash and PowerShell governance scripts enforcing Standard 19 (`agent-git-guard.sh`, `agent-worktree.sh`, `integrator-gate.sh`, `gh-protect-master.sh`, convergence audits). |
 | `scripts/` | No | `Sync-Standards.ps1` · `Test-NoProprietaryLeak.ps1` · `Test-StandardsIntegrity.ps1` · `Link-StandardsSkills.ps1` |
 | `.github/workflows/` | `standards-sync.yml` only | Sync opens the drift PR downstream; verify runs here. |
 
@@ -51,6 +52,7 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | `16-working-memory-protocol.md` | Three working-memory surfaces and the ordered rule that picks one; a snapshot is not working memory; file handover when the team's board is unreachable |
 | `17-agent-execution.md` | Rules live in files the work is checked against; script-first; completion by notice; detached work survives a disconnect |
 | `18-deploy-artifacts-are-not-source.md` | Published runtime trees are release snapshots, not editable repos; publish-only path from `fully-merged` |
+| `19-git-strategy-and-agent-guardrails.md` | Loss-proof Git strategy, worker allowlist guard, global safety defaults, isolated sibling worktrees, serialized integrator gate, and convergence playbook |
 
 ### The scripts
 

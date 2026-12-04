@@ -54,6 +54,7 @@ whatever else you load.
 | Writing a fact for a later session | [`working-memory`](../working-memory/SKILL.md) | [`16-working-memory-protocol.md`](../../16-working-memory-protocol.md) |
 | Agent execution, script-first work, completion, detachment | [`agent-execution`](../agent-execution/SKILL.md) | [`17-agent-execution.md`](../../17-agent-execution.md) |
 | Publish, or a deploy tree that looks like source | [`deploy-artifacts`](../deploy-artifacts/SKILL.md) | [`18-deploy-artifacts-are-not-source.md`](../../18-deploy-artifacts-are-not-source.md) |
+| Git strategy, agent git guardrails, convergence, or integrator merges | [`git-strategy-and-agent-guardrails`](../git-strategy-and-agent-guardrails/SKILL.md) | [`19-git-strategy-and-agent-guardrails.md`](../../19-git-strategy-and-agent-guardrails.md) |
 
 One skill per standards file outside `standards/skills/`. If a file there has no row,
 this router is wrong — add the row upstream in the same change that added the file.
