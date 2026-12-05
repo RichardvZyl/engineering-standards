@@ -25,7 +25,9 @@ read-only header on every file under `standards/` (this file); permanent numbere
 **Decided. Do not relitigate.** wording ([`10.2`](./10-repository-and-worktree-layout.md));
 `${dev-root}` path form with no absolute machine paths
 ([`09`](./09-durable-references.md), [`14.0`](./14-agent-working-directories-and-file-placement.md));
-conventions here, instances in `AGENTS.md` ([`07`](./07-repo-layout.md)); ADR shape and
+conventions here, instances in `AGENTS.md` ([`07`](./07-repo-layout.md)); storage tiers by drive
+type ([`18.7`](#187-storage-tiers-by-drive-type)), decided in
+[`ADR 0003`](../docs/adr/0003-storage-tiers-by-drive-type.md); ADR shape and
 index discipline ([`05`](./05-decision-records.md)); VERSION / CHANGELOG / README table /
 integrity scripts as the release surface for this set.
 
@@ -152,7 +154,27 @@ entrypoint.
 `.ts` tree under `current` is an engraved invitation to edit. Transformation is the
 cheap signal that this folder is product, not a workspace.
 
-## 18.7 Review checklist
+## 18.7 Storage tiers by drive type
+
+**Rule.** Placement is stated by drive type, never by drive letter. Drive letters are estate
+instances; drive type is the convention:
+
+- **Logs live on rotational media (HDD) only.** Logs are never placed on any solid-state
+  drive. Append-heavy log writes wear solid-state media for no read benefit, and the log
+  volume is the one tier whose growth is unbounded.
+- **Only hot-path services live on the primary solid-state volume.** The runnable release
+  bundles of the most active background services stay on fast media; everything else is
+  cold by comparison.
+- **Harnesses and interactive files live off the hot path.** Checkouts mounted for
+  isolated workers, interactive repos, and other working files sit on the tier reserved
+  for them — never on the primary solid-state volume, never on the log volume.
+
+**Decided. Do not relitigate.** Drive-type tiers outlive every concrete volume layout.
+A configured deploy/runtime/log root resolves each tier to a concrete location at use
+time ([`09`](./09-durable-references.md),
+[`14.0`](./14-agent-working-directories-and-file-placement.md)).
+
+## 18.8 Review checklist
 
 - [ ] Deploy tree has no `src/`, no tests, and no sibling source entrypoints beside the
       runnable.
@@ -165,7 +187,10 @@ cheap signal that this folder is product, not a workspace.
 - [ ] `BUILD.json` is present and health/status can echo build identity.
 - [ ] Publish builds from `fully-merged` (or the designated release ref), minifies, applies
       mild deterministic obfuscation, writes the hash folder, flips `current`.
+- [ ] Storage tiers hold by drive type: logs on rotational media only, nothing solid-state;
+      hot-path service bundles on the primary solid-state volume only; harnesses and
+      interactive files on their own tier.
 - [ ] No absolute machine paths appear in docs or scripts that describe the layout; paths
-      use `${dev-root}` and configured deploy/runtime roots.
+      use `${dev-root}` and configured deploy/runtime/log roots.
 - [ ] Source edits happened under `${dev-root}/repositories/...` on a worktree, never under
       the deploy tree.

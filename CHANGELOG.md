@@ -13,6 +13,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added — `standards/` (`standards/VERSION` `0.20.0` → `0.21.0`)
+
+- **Standard `18.7` (`standards/18-deploy-artifacts-are-not-source.md`):** storage tiers
+  stated by drive type, never by drive letter — logs on rotational media only (never on
+  any solid-state drive), only hot-path service bundles on the primary solid-state
+  volume, harnesses and interactive files on their own tier; configured
+  deploy/runtime/log roots resolve each tier at use time. Recorded in
+  [`docs/adr/0003-storage-tiers-by-drive-type.md`](docs/adr/0003-storage-tiers-by-drive-type.md).
+  This supersedes the prior guidance placing data/logs under the service tree.
+  Review checklist moves to `18.8` with a storage-tier row.
+- **`docs/adr/0003-storage-tiers-by-drive-type.md`:** new Architecture Decision Record
+  (Accepted, Costly, 2026-12-05) with Context, Options considered (including do-nothing),
+  Decision, and Consequences; indexed in `docs/adr/README.md` in the same change.
+- **`standards/skills/deploy-artifacts/SKILL.md`:** step 7 applies the storage-tier rule
+  and the done-when gate points at the renumbered checklist (`18.8`).
+
 ### Added — repository (not vendored; `standards/VERSION` unchanged)
 
 - **`.github/workflows/release-on-version-bump.yml`:** on every `standards/VERSION`
