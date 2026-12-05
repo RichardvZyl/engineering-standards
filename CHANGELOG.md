@@ -24,6 +24,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.20.0] — 2026-12-05
+
+### Added — `standards/` (`standards/VERSION` `0.19.0` → `0.20.0`)
+
+- **Standard `10.14` (`standards/10-repository-and-worktree-layout.md`):** restored the
+  "No code outside its own repository — ever" rule body (`standards/no-code-without-repo-20261106`)
+  and aligned the `10.11` checklist references (`(10.14)`).
+
+### Fixed — repository (not vendored)
+
+- **`AGENTS.md`:** updated stale `perseus_memory` / `perseus_mneme` MCP tool names to
+  `perseus` / `perseus_vault_*` (`repair-a2a/detached-bbe5e779`).
+
 ## [0.19.0] — 2026-12-05
 
 ### Added — standards (vendored; `standards/VERSION` `0.18.0` → `0.19.0`)
