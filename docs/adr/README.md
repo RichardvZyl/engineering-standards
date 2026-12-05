@@ -15,7 +15,7 @@ missing a row here — an index maintained by good intentions is wrong within a 
 | # | Title | Status | Cost to reverse | Date |
 |---|---|---|---|---|
 | [0001](./0001-deploy-artifacts-are-not-source.md) | Deploy artifacts are not source | Accepted | Costly | 2026-11-18 |
-| [0002](./0002-bots-are-managers-only.md) | Bots are managers only | Accepted | — | 2026-11-29 |
+| [0002](./0002-bots-are-managers-only.md) | Agents are managers only — no implementation exceptions | Accepted | Costly | 2026-11-29 |
 
 <!-- Add newest at the bottom. Status is one of:
      Proposed | Accepted | Superseded by NNNN | Deprecated
