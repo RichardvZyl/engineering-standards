@@ -10,7 +10,7 @@ copy falls behind upstream.
 
 Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 
-> **Status: released at `v0.5.0`.** Every file described below exists. The sync script is tested
+> **Status: released at `v0.17.0`.** Every file described below exists. The sync script is tested
 > end-to-end against a fixture upstream — added, changed and deleted files, idempotent re-run,
 > `-WhatIf`, and a verified refusal to write outside `standards/` — but has not yet run against a
 > live consuming repository, and no repository has consumed the standards set yet.
@@ -27,7 +27,7 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | `branch-location-guard/` | No — copied per repo | Fail-closed `.githooks/` enforcing Branching location (`BRANCH_GUARD_BASE`); see its `ROLLOUT.md`. |
 | `git-governance/` | No — installed per host | Drop-in Bash and PowerShell governance scripts enforcing Standard 19 (`agent-git-guard.sh`, `agent-worktree.sh`, `integrator-gate.sh`, `gh-protect-master.sh`, convergence audits). |
 | `scripts/` | No | `Sync-Standards.ps1` · `Test-NoProprietaryLeak.ps1` · `Test-StandardsIntegrity.ps1` · `Link-StandardsSkills.ps1` |
-| `.github/workflows/` | `standards-sync.yml` only | Sync opens the drift PR downstream; verify runs here. |
+| `.github/workflows/` | `standards-sync.yml` only (downstream) | Sync opens the drift PR downstream; verify and release-on-version-bump run here (release is upstream-only). |
 
 ### The standards set
 

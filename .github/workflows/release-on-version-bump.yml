@@ -1,0 +1,283 @@
+name: release-on-version-bump
+
+# Creates a GitHub Release whenever standards/VERSION increases on the default
+# branch. The tag is v<VERSION>, annotated, and never rewritten (standard 03).
+# Release notes are the matching dated block from CHANGELOG.md.
+#
+# Inert in template-generated and consuming repositories: those sync standards/
+# and must not publish this repository's releases. Enable only for the upstream
+# kit (repository match below) or by setting Actions variable
+# PUBLISH_STANDARDS_RELEASES=true on a deliberate successor upstream.
+
+on:
+  push:
+    # No branch filter here: the job `if` keeps publication on the repository
+    # default branch (main, master, or whatever the successor upstream uses).
+    paths:
+      - 'standards/VERSION'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the release that would be created; create nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# No shared concurrency group. GitHub cancels other *pending* runs in a group
+# even when cancel-in-progress is false, which would drop an earlier VERSION
+# bump still waiting behind a newer one. Each tip publishes its own tag; the
+# create step is idempotent per tag.
+
+jobs:
+  release:
+    # Default branch only — never publish from a feature branch dispatch.
+    # Upstream-only — template clones keep a different repository full name.
+    if: >
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      && (github.repository == 'RichardvZyl/engineering-standards'
+          || vars.PUBLISH_STANDARDS_RELEASES == 'true')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          # Need the pre-push VERSION and full history for tag ancestry checks.
+          fetch-depth: 0
+
+      - name: Decide version, notes, and whether to publish
+        id: plan
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+
+          function Write-OutputVar([string]$Name, [string]$Value) {
+              # Multiline values must use the GitHub Actions delimiter form.
+              if ($Value -match "`n") {
+                  $delimiter = "EOF_$([guid]::NewGuid().ToString('N'))"
+                  $block = "{0}<<{1}`n{2}`n{1}`n" -f $Name, $delimiter, $Value.TrimEnd("`r", "`n")
+                  [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, $block)
+              } else {
+                  [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "$Name=$Value`n")
+              }
+          }
+
+          function Test-SemVerGreaterThan([string]$Candidate, [string]$Baseline) {
+              # Precedence for MAJOR.MINOR.PATCH only. A bare release outranks the same
+              # core with a pre-release label; otherwise pre-release order is lexical.
+              # Build metadata (+...) is ignored for precedence.
+              $Candidate = ($Candidate -split '\+', 2)[0]
+              $Baseline = ($Baseline -split '\+', 2)[0]
+              if ($Candidate -eq $Baseline) { return $false }
+              $cCore, $cPre = ($Candidate -split '-', 2)
+              $bCore, $bPre = ($Baseline -split '-', 2)
+              $cParts = @($cCore.Split('.') | ForEach-Object { [int]$_ })
+              $bParts = @($bCore.Split('.') | ForEach-Object { [int]$_ })
+              for ($i = 0; $i -lt 3; $i++) {
+                  if ($cParts[$i] -gt $bParts[$i]) { return $true }
+                  if ($cParts[$i] -lt $bParts[$i]) { return $false }
+              }
+              if (-not $cPre -and $bPre) { return $true }
+              if ($cPre -and -not $bPre) { return $false }
+              if ($cPre -and $bPre) { return [string]::CompareOrdinal($cPre, $bPre) -gt 0 }
+              return $false
+          }
+
+          $semver = '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$'
+
+          $versionPath = 'standards/VERSION'
+          if (-not (Test-Path -LiteralPath $versionPath)) {
+              throw "standards/VERSION is missing."
+          }
+
+          $version = (Get-Content -LiteralPath $versionPath -Raw).Trim()
+          if ($version -notmatch $semver) {
+              throw "standards/VERSION is not valid semver: '$version'."
+          }
+
+          $tag = "v$version"
+          # Pre-release is only the '-' segment on the core. Build metadata (+...) may
+          # contain hyphens and must not flip a stable release to GitHub prerelease.
+          $versionCore = ($version -split '\+', 2)[0]
+          $isPrerelease = $versionCore.Contains('-')
+          Write-Host "Head VERSION: $version (tag $tag; prerelease=$isPrerelease)"
+
+          $previous = $null
+          if ($env:EVENT_NAME -eq 'push' -and $env:BEFORE_SHA -and $env:BEFORE_SHA -notmatch '^0+$') {
+              $previous = (git show "$($env:BEFORE_SHA):$versionPath" 2>$null | Out-String).Trim()
+              if (-not $previous) {
+                  Write-Host "No standards/VERSION at before-sha $($env:BEFORE_SHA); treating as first publish of this path."
+              }
+          }
+
+          if ($previous) {
+              if ($previous -notmatch $semver) {
+                  throw "Previous standards/VERSION is not valid semver: '$previous'."
+              }
+              if ($previous -eq $version) {
+                  Write-Host "VERSION unchanged ($version). Nothing to release."
+                  Write-OutputVar 'should_release' 'false'
+                  Write-OutputVar 'reason' 'version-unchanged'
+                  exit 0
+              }
+
+              if (-not (Test-SemVerGreaterThan -Candidate $version -Baseline $previous)) {
+                  throw "standards/VERSION moved from $previous to $version, which is not an increase."
+              }
+              Write-Host "VERSION bump: $previous → $version"
+          } elseif ($env:EVENT_NAME -eq 'workflow_dispatch') {
+              # Manual backfill: publish the current VERSION's release if the GitHub
+              # Release is missing, even when the annotated tag already exists.
+              $releaseExists = $false
+              try {
+                  gh release view $tag 2>$null | Out-Null
+                  if ($LASTEXITCODE -eq 0) { $releaseExists = $true }
+              } catch {
+                  $releaseExists = $false
+              }
+              if ($releaseExists) {
+                  Write-Host "Release $tag already exists. Nothing to backfill."
+                  Write-OutputVar 'should_release' 'false'
+                  Write-OutputVar 'reason' 'release-exists'
+                  exit 0
+              }
+              Write-Host "Manual dispatch: will publish $tag if notes and tag checks pass."
+          } else {
+              Write-Host "No previous VERSION available to compare; publishing $version if absent."
+          }
+
+          $changelogPath = 'CHANGELOG.md'
+          if (-not (Test-Path -LiteralPath $changelogPath)) {
+              throw "CHANGELOG.md is missing; a dated block for $version is required."
+          }
+
+          $changelog = Get-Content -LiteralPath $changelogPath -Raw
+          # First heading for this version (duplicate historical headings take the first).
+          $headingPattern = "(?m)^## \[$([regex]::Escape($version))\][^\r\n]*\r?\n"
+          $headingMatch = [regex]::Match($changelog, $headingPattern)
+          if (-not $headingMatch.Success) {
+              throw "CHANGELOG.md has no '## [$version]' block. Add one before bumping standards/VERSION."
+          }
+
+          $start = $headingMatch.Index
+          $after = $headingMatch.Index + $headingMatch.Length
+          $next = [regex]::Match($changelog.Substring($after), '(?m)^## \[')
+          $end = if ($next.Success) { $after + $next.Index } else { $changelog.Length }
+          $notes = $changelog.Substring($start, $end - $start).TrimEnd() + "`n"
+
+          $title = "v$version"
+          $quote = [regex]::Match($notes, '(?m)^>\s+\*\*(Major|Minor|Patch)\b[^*]*\*\*')
+          if ($quote.Success) {
+              $kind = $quote.Groups[1].Value.ToLowerInvariant()
+              $title = "v$version - $kind standards release"
+          }
+
+          Write-OutputVar 'should_release' 'true'
+          Write-OutputVar 'version' $version
+          Write-OutputVar 'tag' $tag
+          Write-OutputVar 'title' $title
+          Write-OutputVar 'notes' $notes
+          Write-OutputVar 'prerelease' ($(if ($isPrerelease) { 'true' } else { 'false' }))
+          Write-OutputVar 'allow_existing_tag' ($(if ($env:EVENT_NAME -eq 'workflow_dispatch') { 'true' } else { 'false' }))
+          Write-OutputVar 'dry_run' ($(if ($env:DRY_RUN -eq 'true') { 'true' } else { 'false' }))
+          Write-Host "Planned release: $title"
+
+      - name: Skip when there is nothing to publish
+        if: steps.plan.outputs.should_release != 'true'
+        run: echo "No release for this event (${{ steps.plan.outputs.reason }})."
+
+      - name: Create annotated tag and GitHub Release
+        if: steps.plan.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          TITLE: ${{ steps.plan.outputs.title }}
+          NOTES: ${{ steps.plan.outputs.notes }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          PRERELEASE: ${{ steps.plan.outputs.prerelease }}
+          ALLOW_EXISTING_TAG: ${{ steps.plan.outputs.allow_existing_tag }}
+          DRY_RUN: ${{ steps.plan.outputs.dry_run }}
+          HEAD_SHA: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+
+          notes_file="$(mktemp)"
+          printf '%s' "$NOTES" > "$notes_file"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Leaving it unchanged."
+            exit 0
+          fi
+
+          target_sha="$HEAD_SHA"
+          tag_action="create"
+
+          # Prefer the remote tag: a local-only view can miss a tag another runner pushed.
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            git fetch --no-tags origin "refs/tags/${TAG}:refs/tags/${TAG}"
+            existing="$(git rev-list -n 1 "refs/tags/${TAG}")"
+            if [ "$existing" = "$HEAD_SHA" ]; then
+              echo "Tag ${TAG} already points at ${HEAD_SHA}."
+              tag_action="reuse"
+              target_sha="$existing"
+            elif [ "$ALLOW_EXISTING_TAG" = "true" ]; then
+              # Manual backfill: keep the immutable tag, but only if it is on the
+              # default branch and carries the VERSION we are publishing.
+              git fetch origin "refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+              if ! git merge-base --is-ancestor "$existing" "origin/${DEFAULT_BRANCH}"; then
+                echo "::error::${TAG} (${existing}) is not an ancestor of origin/${DEFAULT_BRANCH}. Refusing backfill."
+                exit 1
+              fi
+              tag_version="$(git show "${TAG}:standards/VERSION" | tr -d '[:space:]')"
+              if [ "$tag_version" != "$VERSION" ]; then
+                echo "::error::${TAG} carries standards/VERSION=${tag_version}, expected ${VERSION}."
+                exit 1
+              fi
+              echo "Backfill: reusing immutable tag ${TAG} at ${existing}."
+              tag_action="reuse"
+              target_sha="$existing"
+            else
+              echo "::error::${TAG} already points at ${existing}, not ${HEAD_SHA}. Refusing to move a published tag (standard 03)."
+              exit 1
+            fi
+          fi
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run — would publish:"
+            echo "  tag:        $TAG"
+            echo "  target:     $target_sha"
+            echo "  tag_action: $tag_action"
+            echo "  title:      $TITLE"
+            echo "  prerelease: $PRERELEASE"
+            echo "----- notes -----"
+            cat "$notes_file"
+            exit 0
+          fi
+
+          if [ "$tag_action" = "create" ]; then
+            # Annotated tag, matching the historical v0.3–v0.17 style.
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" "$HEAD_SHA" -m "standards ${TAG}"
+            git push origin "refs/tags/${TAG}"
+            echo "Pushed annotated tag ${TAG} → ${HEAD_SHA}"
+          fi
+
+          release_args=(--verify-tag --title "$TITLE" --notes-file "$notes_file")
+          if [ "$PRERELEASE" = "true" ]; then
+            release_args+=(--prerelease)
+          fi
+
+          gh release create "$TAG" "${release_args[@]}"
+
+          echo "Published https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
