@@ -89,5 +89,6 @@ Most of what a reviewer would have caught is visible in that pass.
   [`19`](./19-git-strategy-and-agent-guardrails.md) squash-and-merge on trunk.
 - **Declined comments get a written rationale.** If a comment does not justify a code change,
   reply on that comment thread explaining why rather than leaving it silent.
-- **Do not manually resolve automated reviewer threads.** Leave addressed threads open after
-  pushing so the automated reviewer can re-verify the new commit(s) and auto-close them.
+- **Resolve addressed review threads.** After pushing the fix (or replying with a written
+  rationale when declining), explicitly resolve/close the review thread so open threads track
+  only unaddressed items.

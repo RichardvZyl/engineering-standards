@@ -32,8 +32,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   comment remediation** — every PR passes through the configured automated PR review gate
   before merge; comment remediation is routed to the best available low-cost or free-tier
   agent; each valid comment gets its own focused commit, all pushed in a single push;
-  declined comments receive a thread reply explaining why; addressed automated threads stay
-  open rather than manually resolved so the automated reviewer can auto-close them.
+  declined comments receive a thread reply explaining why; addressed or replied-to review
+  threads are resolved once pushed so open threads track only unaddressed items.
 
 ## [0.20.0] — 2026-12-05
 
