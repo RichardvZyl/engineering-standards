@@ -76,3 +76,18 @@ In order, because this is the order in which missing something is expensive:
 Before requesting review, read your own diff as a stranger would and ask only: *would this
 sentence, this method, this migration still be right in six months, in someone else's hands?*
 Most of what a reviewer would have caught is visible in that pass.
+
+## Automated PR review and comment remediation
+
+- **Every pull request passes through the configured automated PR review gate before merge.**
+- **Route remediation to the best available low-cost or free-tier agent.** Expensive frontier
+  models are reserved for work that requires them; routine review-comment fixes are delegated
+  to a capable cheap or free-tier runner.
+- **One commit per valid review comment, pushed in one single push.** Each accepted comment
+  receives its own focused commit (with tests) so fixes remain individually reviewable and
+  bisectable while triggering a single CI and re-review pass. This pairs with
+  [`19`](./19-git-strategy-and-agent-guardrails.md) squash-and-merge on trunk.
+- **Declined comments get a written rationale.** If a comment does not justify a code change,
+  reply on that comment thread explaining why rather than leaving it silent.
+- **Do not manually resolve automated reviewer threads.** Leave addressed threads open after
+  pushing so the automated reviewer can re-verify the new commit(s) and auto-close them.
