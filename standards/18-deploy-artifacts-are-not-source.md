@@ -27,7 +27,7 @@ read-only header on every file under `standards/` (this file); permanent numbere
 ([`09`](./09-durable-references.md), [`14.0`](./14-agent-working-directories-and-file-placement.md));
 conventions here, instances in `AGENTS.md` ([`07`](./07-repo-layout.md)); storage tiers by drive
 type ([`18.7`](#187-storage-tiers-by-drive-type)), decided in
-[`ADR 0003`](../docs/adr/0003-storage-tiers-by-drive-type.md); ADR shape and
+[`ADR 0003`](https://github.com/RichardvZyl/engineering-standards/blob/fully-merged/docs/adr/0003-storage-tiers-by-drive-type.md); ADR shape and
 index discipline ([`05`](./05-decision-records.md)); VERSION / CHANGELOG / README table /
 integrity scripts as the release surface for this set.
 
@@ -172,7 +172,9 @@ instances; drive type is the convention:
 **Decided. Do not relitigate.** Drive-type tiers outlive every concrete volume layout.
 A configured deploy/runtime/log root resolves each tier to a concrete location at use
 time ([`09`](./09-durable-references.md),
-[`14.0`](./14-agent-working-directories-and-file-placement.md)).
+[`14.0`](./14-agent-working-directories-and-file-placement.md)). On single-media hosts
+(no separate HDD and SSD hardware), the three tiers are still separated logically under
+distinct configured roots so the layout survives the next hardware change.
 
 ## 18.8 Review checklist
 
@@ -187,7 +189,8 @@ time ([`09`](./09-durable-references.md),
 - [ ] `BUILD.json` is present and health/status can echo build identity.
 - [ ] Publish builds from `fully-merged` (or the designated release ref), minifies, applies
       mild deterministic obfuscation, writes the hash folder, flips `current`.
-- [ ] Storage tiers hold by drive type: logs on rotational media only, nothing solid-state;
+- [ ] Storage tiers hold by drive type (or, on single-media hosts, by distinct configured
+      logical roots): logs on rotational media only, nothing solid-state;
       hot-path service bundles on the primary solid-state volume only; harnesses and
       interactive files on their own tier.
 - [ ] No absolute machine paths appear in docs or scripts that describe the layout; paths

@@ -68,5 +68,6 @@ only when everything cold is given somewhere else to live.
   a cheap check: a service bundle or log path on the wrong tier is a placement error
   of the same class as a `.git` directory under the deploy root.
 - Unwelcome but accepted: mixed-media hosts carry three tiers to administer instead
-  of one tree, and single-media hosts must still observe the separation logically so
-  the layout survives the next hardware change.
+  of one tree, and single-media hosts must still observe the separation logically via
+  distinct configured roots (satisfying §18.8's single-media provision) so the layout
+  survives the next hardware change.
