@@ -53,6 +53,7 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | `17-agent-execution.md` | Rules live in files the work is checked against; script-first; completion by notice; detached work survives a disconnect |
 | `18-deploy-artifacts-are-not-source.md` | Published runtime trees are release snapshots, not editable repos; publish-only path from `fully-merged` |
 | `19-git-strategy-and-agent-guardrails.md` | Loss-proof Git strategy, worker allowlist guard, global safety defaults, isolated sibling worktrees, serialized integrator gate, and convergence playbook |
+| `20-contingency-workspace-backups.md` | Versioned OS file backups on separate storage and local Git checkpoints before changes |
 
 ### The scripts
 
