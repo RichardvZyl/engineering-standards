@@ -38,6 +38,7 @@ Load those only when their descriptions match the task. Do not load the rest of 
 4. After publish, code artifacts are read-only so an in-place edit fails loudly.
 5. Editable ops inputs live outside the immutable code bundle. Code changes are rebuild and republish, never a patch to the running tree.
 6. Every publish writes BUILD.json with the identity the standard requires, and a health or status endpoint can echo it. There is one publish path: build from the integration tip, minify, write the content-addressed folder, then flip current. Do not copy raw sources as the runnable tree.
+7. Place by drive type, never by drive letter: logs on rotational media only and never on solid-state; only hot-path service bundles on the primary solid-state volume; harnesses and interactive files on their own tier. A configured deploy/runtime/log root resolves each tier at use time.
 
 ## Do not
 
@@ -46,4 +47,4 @@ Load those only when their descriptions match the task. Do not load the rest of 
 
 ## Done when
 
-- [ ] The checklist in section 18.7 holds for the tree you just published or refused to edit.
+- [ ] The checklist in section 18.8 holds for the tree you just published or refused to edit.

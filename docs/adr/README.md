@@ -16,6 +16,7 @@ missing a row here — an index maintained by good intentions is wrong within a 
 |---|---|---|---|---|
 | [0001](./0001-deploy-artifacts-are-not-source.md) | Deploy artifacts are not source | Accepted | Costly | 2026-11-18 |
 | [0002](./0002-bots-are-managers-only.md) | Agents are managers only — no implementation exceptions | Accepted | Costly | 2026-11-29 |
+| [0003](./0003-storage-tiers-by-drive-type.md) | Storage tiers by drive type | Accepted | Costly | 2026-12-05 |
 
 <!-- Add newest at the bottom. Status is one of:
      Proposed | Accepted | Superseded by NNNN | Deprecated
