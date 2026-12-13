@@ -40,6 +40,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.22.0] — 2026-12-14
+
+### Added
+
+- Draft standard 20 covers versioned OS file backups and local Git checkpoints before workspace changes.
+
 ## [0.20.0] — 2026-12-05
 
 ### Added — `standards/` (`standards/VERSION` `0.19.0` → `0.20.0`)
