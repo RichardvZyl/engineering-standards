@@ -24,6 +24,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.21.0] — 2026-12-07
+
+### Added — `standards/` (`standards/VERSION` `0.20.0` → `0.21.0`)
+
+- **Standard `06` (`standards/06-review-standards.md`):** added **Automated PR review and
+  comment remediation** — every PR passes through the configured automated PR review gate
+  before merge; comment remediation is routed to the best available low-cost or free-tier
+  agent; each valid comment gets its own focused commit, all pushed in a single push;
+  declined comments receive a thread reply explaining why; addressed or replied-to review
+  threads are resolved once pushed so open threads track only unaddressed items.
+
 ## [0.20.0] — 2026-12-05
 
 ### Added — `standards/` (`standards/VERSION` `0.19.0` → `0.20.0`)
