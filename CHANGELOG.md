@@ -24,6 +24,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.23.0] — 2026-12-20
+
+### Changed — `standards/` (`standards/VERSION` `0.22.0` → `0.23.0`)
+
+- **Standard `13.6` (`standards/13-concurrent-agents-and-working-memory.md`):** track every
+  multi-step prompt in the active session's tasklist, add follow-up work expected to take more
+  than about one to two minutes to that list, and never write to another session's tasklist.
+- **`standards/skills/concurrent-agents/SKILL.md`:** align its tasklist reminder with the
+  active-session scope and follow-up trigger.
+
 ## [0.22.0] — 2026-12-16
 
 ### Added — `standards/` (`standards/VERSION` `0.21.0` → `0.22.0`)

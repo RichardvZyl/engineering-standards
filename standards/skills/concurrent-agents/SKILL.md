@@ -40,7 +40,7 @@ on repository entry and before publication.
 3. When a finding changes the remaining work, update your own file before continuing. Retract the wrong statement; do not leave it standing.
 4. A snapshot is not working memory. Do not treat a rendered context or a task board as the thing you amend.
 5. Respect the cross-platform constraints on the working-memory directory in section 13.5.
-6. For work larger than one prompt, keep a single tasklist and update it in place as each step completes, per section 13.6.
+6. For every multi-step prompt and qualifying follow-up, use or create the active session's tasklist; never write to another session's list. Follow section 13.6.
 
 ## Do not
 
