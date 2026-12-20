@@ -24,6 +24,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.22.0] — 2026-12-16
+
+### Added — `standards/` (`standards/VERSION` `0.21.0` → `0.22.0`)
+
+- **Standard `20` (`standards/20-single-route-quota-pool-on-a2a.md`):** a quota pool (provider subscription or usage cap) must only be reachable via a single route on the A2A network; open multi-provider harnesses must not route to, or be listed on A2A for, a subscription that already has its own harness or CLI peer. Estate-specific peer and provider names stay in the estate routing source of truth.
+- **`standards/skills/single-route-quota-pool-on-a2a/SKILL.md`:** agent skill projection for Standard 20, indexed in `standards/skills/README.md` and `apply-engineering-standards`.
+
 ## [0.21.0] — 2026-12-07
 
 ### Added — `standards/` (`standards/VERSION` `0.20.0` → `0.21.0`)
