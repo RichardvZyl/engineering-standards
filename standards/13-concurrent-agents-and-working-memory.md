@@ -115,8 +115,12 @@ Where agents may run on more than one platform against the same tree:
 
 ## 13.6 Running tasklist
 
-**Rule.** For any work larger than one prompt, the agent keeps a single tasklist stating the
-remaining work, and updates it in place as each step changes state.
+**Rule.** Every prompt that assigns multiple steps is tracked in the tasklist for the active
+session. A follow-up prompt that adds work expected to take more than about one to two minutes
+is added to that existing tasklist; if the session has no tasklist, create one before acting.
+Use the active harness's native task-list feature when available. A tasklist belongs to its
+owning session: never create, update, or claim another session's list as your own. If no native
+feature is available, create the tasklist in the agreed durable location for that session.
 
 **Why.** Completion and findings do not arrive on prompt boundaries. A tasklist updated only at the
 end is stale at every interruption point, and the next actor to read it either repeats finished work
@@ -127,7 +131,8 @@ standard 17 gives to long-running processes.
 
 **Practice.**
 
-- One tasklist per piece of work; the agent that owns it is its only writer (13.1).
+- One tasklist per active session; the agent that owns it is its only writer (13.1). A child
+  session owns a separate list for its work.
 - State each item as a box: `[x]` done, `[ ]` not started, `[~]` partial, `[!]` blocked.
 - Tick an item when it completes, not batched at the end, and record a reason on `[!]`.
 - Record the repository HEAD at last save, so a fresh instance can resume without re-deriving state.
