@@ -24,6 +24,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.24.0] - 2026-12-21
+
+### Standards
+
+- Standard 00 requires changes to follow owning repository conventions and directs consumers to the governing standard.
+- Standard 05 makes the current standard or addendum sufficient for applying a rule and treats decision history as optional reading.
+- Standard 14 requires one canonical shared skill source and verification across installed agent paths.
+
 ## [0.23.0] — 2026-12-20
 
 ### Changed — `standards/` (`standards/VERSION` `0.22.0` → `0.23.0`)
