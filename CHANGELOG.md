@@ -40,6 +40,46 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.24.0] — 2026-12-20
+
+### Changed — `standards/` (`standards/VERSION` `0.23.0` → `0.24.0`)
+
+- **Standard `10.9` (`standards/10-repository-and-worktree-layout.md`):** the mandatory safe
+  prune-and-sync now has two explicit lifecycle points — before creating a worktree and
+  immediately after opening a pull request. Safe pruning is limited to stale remote-tracking
+  references; local branches and worktrees are never deleted as part of it, and divergence is
+  reported rather than forced.
+- **Standard `10.11` and `standards/skills/repository-worktrees/SKILL.md`:** align the review
+  checklist and agent order of work with the post-pull-request safe sync.
+
+## [0.23.0] — 2026-12-20
+
+### Changed — `standards/` (`standards/VERSION` `0.22.0` → `0.23.0`)
+
+- **Standard `13.6` (`standards/13-concurrent-agents-and-working-memory.md`):** track every
+  multi-step prompt in the active session's tasklist, add follow-up work expected to take more
+  than about one to two minutes to that list, and never write to another session's tasklist.
+- **`standards/skills/concurrent-agents/SKILL.md`:** align its tasklist reminder with the
+  active-session scope and follow-up trigger.
+
+## [0.22.0] — 2026-12-16
+
+### Added — `standards/` (`standards/VERSION` `0.21.0` → `0.22.0`)
+
+- **Standard `20` (`standards/20-single-route-quota-pool-on-a2a.md`):** a quota pool (provider subscription or usage cap) must only be reachable via a single route on the A2A network; open multi-provider harnesses must not route to, or be listed on A2A for, a subscription that already has its own harness or CLI peer. Estate-specific peer and provider names stay in the estate routing source of truth.
+- **`standards/skills/single-route-quota-pool-on-a2a/SKILL.md`:** agent skill projection for Standard 20, indexed in `standards/skills/README.md` and `apply-engineering-standards`.
+
+## [0.21.0] — 2026-12-07
+
+### Added — `standards/` (`standards/VERSION` `0.20.0` → `0.21.0`)
+
+- **Standard `06` (`standards/06-review-standards.md`):** added **Automated PR review and
+  comment remediation** — every PR passes through the configured automated PR review gate
+  before merge; comment remediation is routed to the best available low-cost or free-tier
+  agent; each valid comment gets its own focused commit, all pushed in a single push;
+  declined comments receive a thread reply explaining why; addressed or replied-to review
+  threads are resolved once pushed so open threads track only unaddressed items.
+
 ## [0.20.0] — 2026-12-05
 
 ### Added — `standards/` (`standards/VERSION` `0.19.0` → `0.20.0`)

@@ -53,6 +53,7 @@ Drift you can see in a PR is a decision. Drift you cannot see is just entropy.
 | `17-agent-execution.md` | Rules live in files the work is checked against; script-first; completion by notice; detached work survives a disconnect |
 | `18-deploy-artifacts-are-not-source.md` | Published runtime trees are release snapshots, not editable repos; publish-only path from `fully-merged` |
 | `19-git-strategy-and-agent-guardrails.md` | Loss-proof Git strategy, worker allowlist guard, global safety defaults, isolated sibling worktrees, serialized integrator gate, and convergence playbook |
+| `20-single-route-quota-pool-on-a2a.md` | One A2A route per quota pool; open multi-provider harnesses must not second-path a subscription that already has a dedicated harness or CLI peer |
 
 ### The scripts
 
