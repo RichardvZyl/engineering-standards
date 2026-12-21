@@ -134,9 +134,7 @@ before new work:
 4. **Integrate in dependency order and verify.** Run syntax checks (`bash -n`), repository tests
    (`branch-location-guard/Run-Tests.ps1`, `branch-location-guard/tests/test-posix-path.sh`), and
    `git diff --check`.
-5. **Push trunk and archive tags, then safely prune merged refs.** Delete only fully merged local
-   branches with `git branch -d` (never `-D`), then clean stale remote-tracking pointers with
-   `git fetch origin --prune`.
+5. **Push trunk and archive tags, then apply the mandatory post-merge cleanup in §19.6.**
 6. **Lock down Cloud trunk protection.** Run `gh-protect-master.sh` in dry-run mode first, resolve
    any default-branch drift, then run with `--apply` aligned to your integrator mode (`--mode pr`
    default, or `--allow-direct-ff` for `--mode direct`).
@@ -154,3 +152,20 @@ before new work:
   stacked PR merge ordering, safe deletion, and zero force-pushes to trunk.
 * **Agent onboarding:** Reference this standard in `AGENTS.md` and point worker runner `PATH`
   configuration at `${AGENT_GIT_GUARD_DIR}/git`.
+
+## 19.6 Mandatory local branch cleanup after merge
+
+The integrator owns local cleanup as part of completing each merge. After fetching the target
+remote, verify that the PR merged and that the local source branch tip is preserved. For squash
+or rebase merges, compare the exact local tip with the merged PR's `headRefOid` and retain a
+verified archive ref when the original commits are not reachable from a retained remote branch.
+
+Remove the clean linked worktree using the safeguards in §19.3.2, including checking for
+untracked and ignored files. Then remove the local branch with `git branch -d`. Verify that both
+the worktree registration and local branch ref are gone. Apply this to every local task branch
+whose work merged. Keep the remote default and the repository's designated `fully-merged`
+branch where it exists.
+
+If the worktree contains local files, the tip has additional unmerged commits, or safe deletion
+is refused, preserve it. Record the exact blocker and owner before closing the merge task.
+Clean stale remote-tracking refs with `git fetch origin --prune`.
