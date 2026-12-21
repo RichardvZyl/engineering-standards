@@ -39,6 +39,8 @@ Load those only when their descriptions match the task. Do not load the rest of 
 4. Scratch goes to .temp under the development root and is deleted when finished.
 5. Decide keepable versus scratch using section 14.5 before you write. A deploy tree is not a working directory.
 
+For shared skill installations, apply the canonical target and verification rules in Standard 14.
+
 ## Do not
 
 - Leaving scratch in the worktree because deleting it later feels risky. Deletion of scratch follows engineering-hygiene: recoverable, and only when it is actually scratch.

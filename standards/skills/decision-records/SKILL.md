@@ -38,6 +38,8 @@ Load those only when their descriptions match the task. Do not load the rest of 
 5. Never edit a record to reflect a new decision, and never delete one. Mark it superseded and write a new record. Record contradictions; do not silently resolve them.
 6. Update docs/adr/README.md in the same commit. The index carries number, title, status, and cost to reverse.
 
+7. Apply the current rule using the governing standard or addendum. Consult the decision record for rationale when needed.
+
 ## Do not
 
 - An ADR in an agent-state directory, a wiki, or a ticket.
