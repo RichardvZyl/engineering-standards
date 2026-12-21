@@ -24,6 +24,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.24.0] — 2026-12-20
+
+### Changed — `standards/` (`standards/VERSION` `0.23.0` → `0.24.0`)
+
+- **Standard `10.9` (`standards/10-repository-and-worktree-layout.md`):** the mandatory safe
+  prune-and-sync now has two explicit lifecycle points — before creating a worktree and
+  immediately after opening a pull request. Safe pruning is limited to stale remote-tracking
+  references; local branches and worktrees are never deleted as part of it, and divergence is
+  reported rather than forced.
+- **Standard `10.11` and `standards/skills/repository-worktrees/SKILL.md`:** align the review
+  checklist and agent order of work with the post-pull-request safe sync.
+
 ## [0.23.0] — 2026-12-20
 
 ### Changed — `standards/` (`standards/VERSION` `0.22.0` → `0.23.0`)
