@@ -1,7 +1,7 @@
 ---
 name: agent-file-placement
 description: >
-  Decide where an agent puts a file. Use when creating a working directory, a keepable document, or scratch output. Locations are relative to the configured development root, never a written absolute path. Triggers: where to put, scratch, temp, documents, symlink, agent directory, output file.
+  Decide where an agent puts a file or resolves a shared skill installation. Use when creating a working directory, a keepable document, scratch output, or wiring a shared skill into a harness. Locations are relative to the configured development root, never a written absolute path. Triggers: where to put, scratch, temp, documents, symlink, agent directory, output file, shared skill, install skill, skill link.
 metadata:
   standard: standards/14-agent-working-directories-and-file-placement.md
 ---
@@ -21,7 +21,7 @@ wins — fix this skill upstream in the same change. Do not grow a second copy o
 
 ## When
 
-About to create a file that is not the product change itself.
+About to create a file that is not the product change itself, or about to wire a shared skill into a harness.
 
 ## Also load
 

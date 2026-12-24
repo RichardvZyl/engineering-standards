@@ -1,7 +1,7 @@
 ---
 name: apply-engineering-standards
 description: >
-  Route work in a repository that vendors these standards. Use at the start of any non-trivial change — code, schema, review, docs, git, or agent file placement — to select the one or two skills that apply. Do not load every standard. Triggers: standards, conventions, how we work, before I start, which rule.
+  Route work in a repository that vendors these standards. Use at the start of any non-trivial change — code, schema, review, docs, git, agent file placement, or shared skill installation — to select the one or two skills that apply. Do not load every standard. Triggers: standards, conventions, how we work, before I start, which rule, shared skill.
 metadata:
   role: router
 ---
@@ -49,7 +49,7 @@ whatever else you load.
 | About to trust a check's output | [`evidence-and-verification`](../evidence-and-verification/SKILL.md) | [`11-evidence-and-verification.md`](../../11-evidence-and-verification.md) |
 | Copying a database or crossing a boundary | [`data-handling-boundaries`](../data-handling-boundaries/SKILL.md) | [`12-data-handling-and-boundaries.md`](../../12-data-handling-and-boundaries.md) |
 | More than one agent, or a tasklist | [`concurrent-agents`](../concurrent-agents/SKILL.md) | [`13-concurrent-agents-and-working-memory.md`](../../13-concurrent-agents-and-working-memory.md) |
-| Where an agent file should land | [`agent-file-placement`](../agent-file-placement/SKILL.md) | [`14-agent-working-directories-and-file-placement.md`](../../14-agent-working-directories-and-file-placement.md) |
+| Where an agent file should land; wiring a shared skill | [`agent-file-placement`](../agent-file-placement/SKILL.md) | [`14-agent-working-directories-and-file-placement.md`](../../14-agent-working-directories-and-file-placement.md) |
 | Work that will happen again | [`workflow-and-plan`](../workflow-and-plan/SKILL.md) | [`15-workflow-and-plan-pair.md`](../../15-workflow-and-plan-pair.md) |
 | Writing a fact for a later session | [`working-memory`](../working-memory/SKILL.md) | [`16-working-memory-protocol.md`](../../16-working-memory-protocol.md) |
 | Agent execution, script-first work, completion, detachment | [`agent-execution`](../agent-execution/SKILL.md) | [`17-agent-execution.md`](../../17-agent-execution.md) |
