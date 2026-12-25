@@ -55,6 +55,7 @@ whatever else you load.
 | Agent execution, script-first work, completion, detachment | [`agent-execution`](../agent-execution/SKILL.md) | [`17-agent-execution.md`](../../17-agent-execution.md) |
 | Publish, or a deploy tree that looks like source | [`deploy-artifacts`](../deploy-artifacts/SKILL.md) | [`18-deploy-artifacts-are-not-source.md`](../../18-deploy-artifacts-are-not-source.md) |
 | Git strategy, agent git guardrails, convergence, or integrator merges | [`git-strategy-and-agent-guardrails`](../git-strategy-and-agent-guardrails/SKILL.md) | [`19-git-strategy-and-agent-guardrails.md`](../../19-git-strategy-and-agent-guardrails.md) |
+| Before changing workspace files that need a recovery point | [`contingency-workspace-backups`](../contingency-workspace-backups/SKILL.md) | [`21-contingency-workspace-backups.md`](../../21-contingency-workspace-backups.md) |
 
 One skill per standards file outside `standards/skills/`. If a file there has no row,
 this router is wrong — add the row upstream in the same change that added the file.

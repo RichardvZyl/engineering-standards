@@ -5,7 +5,7 @@
      Disagree with a rule? Change it upstream and let the sync carry it everywhere.
      ───────────────────────────────────────────────────────────────────────────── -->
 
-# 20 — Contingency backups before workspace changes
+# 21 — Contingency backups before workspace changes
 
 - **Status:** Draft
 

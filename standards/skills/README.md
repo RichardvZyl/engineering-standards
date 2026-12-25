@@ -66,6 +66,5 @@ markdown file outside this directory without a skill fails the integrity check.
 | [`agent-execution`](./agent-execution/SKILL.md) | [`standards/17-agent-execution.md`](../17-agent-execution.md) |
 | [`deploy-artifacts`](./deploy-artifacts/SKILL.md) | [`standards/18-deploy-artifacts-are-not-source.md`](../18-deploy-artifacts-are-not-source.md) |
 | [`git-strategy-and-agent-guardrails`](./git-strategy-and-agent-guardrails/SKILL.md) | [`standards/19-git-strategy-and-agent-guardrails.md`](../19-git-strategy-and-agent-guardrails.md) |
+| [`contingency-workspace-backups`](./contingency-workspace-backups/SKILL.md) | [`standards/21-contingency-workspace-backups.md`](../21-contingency-workspace-backups.md) |
 | [`apply-engineering-standards`](./apply-engineering-standards/SKILL.md) | Router. No rule of its own. |
-
-- [Contingency workspace backups](./contingency-workspace-backups/SKILL.md)

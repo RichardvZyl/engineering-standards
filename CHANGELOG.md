@@ -40,11 +40,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
-## [0.22.0] — 2026-12-14
+## [0.25.0] — 2026-12-25
 
-### Added
+### Added — `standards/` (`standards/VERSION` `0.24.0` → `0.25.0`)
 
-- Draft standard 20 covers versioned OS file backups and local Git checkpoints before workspace changes.
+- **Standard `21` (`standards/21-contingency-workspace-backups.md`):** versioned OS file
+  backups on separate storage and local Git checkpoints before workspace changes.
+- **`standards/skills/contingency-workspace-backups/SKILL.md`:** agent skill projection for
+  Standard 21, indexed in `standards/skills/README.md` and routed from
+  `apply-engineering-standards`.
 
 ## [0.20.0] — 2026-12-05
 
