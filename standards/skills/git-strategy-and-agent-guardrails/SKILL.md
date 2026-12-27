@@ -1,7 +1,7 @@
 ---
 name: git-strategy-and-agent-guardrails
 description: >
-  Enforce loss-proof Git strategy, command allowlists, global safety config, isolated sibling worktrees, serialized integration, and safe convergence across cloud, execution hosts, and workstations. Triggers: git guardrails, agent git, converge, prune, bundle backup, branch protection, integrator gate, agent-git-guard.
+  Enforce loss-proof Git strategy, command allowlists, global safety config, isolated sibling worktrees, serialized integration, and safe convergence across cloud, execution hosts, and workstations. Triggers: git guardrails, agent git, converge, prune, bundle backup, branch protection, integrator gate, agent-git-guard, public/private fork, upstream sync, private draft promotion, PII scan.
 metadata:
   standard: standards/19-git-strategy-and-agent-guardrails.md
 ---
@@ -23,7 +23,8 @@ grow a second copy of the rule.
 ## When
 
 Setting up agent Git runners, converging stale branches/worktrees, enforcing branch protection,
-running parallel agents on a repository, or checking whether a Git command is permitted.
+running parallel agents on a repository, checking whether a Git command is permitted, or
+setting up open-source repository pairs and promotion gates.
 
 ## Also load
 
@@ -47,6 +48,9 @@ Load those only when their descriptions match the task. Do not load the rest of 
    clean up merged refs with `git branch -d` and `git fetch origin --prune`.
 5. Route integration through a single serialized gate (`integrator-gate.sh`) aligned with remote
    branch protection (`gh-protect-master.sh`).
+6. For public/private repository pairs, apply standard 19.7: synchronize upstream inward by
+   review, stage outward promotion in a private draft, verify prospective public history and
+   metadata, and require owner approval tied to the exact revision before any public write.
 
 ## Do not
 
@@ -59,3 +63,5 @@ Load those only when their descriptions match the task. Do not load the rest of 
 
 - [ ] Global safety defaults are active, worker `PATH` uses the guard wrapper where applicable,
       every worktree sits cleanly as a sibling of `root/`, and all convergence or PR gates pass.
+- [ ] For outward promotion, the pre-publication scan and exact-revision private approval
+      are verified; no private ancestry or metadata reaches the public branch.
