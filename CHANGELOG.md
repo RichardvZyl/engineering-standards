@@ -40,6 +40,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.25.0] — 2026-12-27
+
+### Added — `standards/` (`standards/VERSION` `0.24.0` → `0.25.0`)
+
+- **Standard `19.7` (`standards/19-git-strategy-and-agent-guardrails.md`):** public upstream
+  fork and independent private mirror; reviewed inward synchronization; private build authority;
+  private draft review and exact-revision approval before any public disclosure; trusted scans
+  of prospective content, history and metadata; independently gated public ready, merge and
+  upstream submission.
+- **`standards/skills/git-strategy-and-agent-guardrails/SKILL.md` and router:** align triggers,
+  sequence and completion checks with the new publication gate.
+
 ## [0.24.0] — 2026-12-20
 
 ### Changed — `standards/` (`standards/VERSION` `0.23.0` → `0.24.0`)

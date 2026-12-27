@@ -154,3 +154,98 @@ before new work:
   stacked PR merge ordering, safe deletion, and zero force-pushes to trunk.
 * **Agent onboarding:** Reference this standard in `AGENTS.md` and point worker runner `PATH`
   configuration at `${AGENT_GIT_GUARD_DIR}/git`.
+
+---
+
+## 19.7 Open-source upstreams and private downstreams
+
+**Rule.** An open-source component maintained downstream has a `public-<component>`
+repository and a separate `private-<component>` repository. The public repository is a native
+fork of the canonical open-source upstream where the hosting provider supports it; the
+private repository is an independent, access-controlled mirror sharing the approved public
+baseline and is never a member of a public fork network. For an original public project, the
+public repository is the canonical public baseline rather than a fork.
+
+Record upstream identity, licensing, both repository roles, default branches and deployed pin
+in the owning repository's context. Inventory unmodified infrastructure dependencies and
+pinned upstream images separately from downstream-maintained source; record their sources,
+licenses, versions and deployment pins. Include a public/private pair for each upstream the
+owner designates for management, including a pinned dependency if the owner designates it.
+Do not silently exclude a requested component or create speculative pairs for merely
+transitive packages. Verify applicable license, attribution, redistribution and network-use
+obligations before copying, modifying, deploying or contributing code.
+
+### 19.7.1 Development and inward synchronization
+
+All environment-specific work and runtime builds originate in the private repository from a
+reviewed integrated revision under [standard 10](./10-repository-and-worktree-layout.md) and
+[standard 18](./18-deploy-artifacts-are-not-source.md). The public repository may run validation
+builds but is never the private environment's release or deployment authority. Synchronize
+canonical upstream to the public default branch, then to private integration through reviewed
+pull requests, retaining private changes. Private worktree upstream references are fetch-only;
+ordinary developer pushes target the private origin.
+
+Repository creation or migration starts with a verified inventory of refs, provenance,
+downstream consumers, builds and recoverable backups. Never rename, discard, overwrite, expose
+or change the visibility of a private repository as a synchronization shortcut.
+
+### 19.7.2 Outward promotion: private draft first
+
+A public branch and a public draft pull request are already public disclosure. Never push an
+operational private branch, private-only Git ancestry, private tag, artifact, unfiltered patch
+or private metadata to the public remote. Prepare an isolated promotion checkout in the
+private repository from a verified public baseline, selecting only changes proposed for
+release. Inspect the dependency closure and apply a sanitized patch or cherry-pick, constructing
+clean commits, author identities and messages where necessary. Preserve required upstream
+copyright and attribution. The prospective public commits descend only from the approved
+public baseline, never from operational private history.
+
+Open the promotion request as a **private draft pull request**. It holds the candidate
+revision, public destination and base SHA, prospective public patch and metadata digest,
+scanner versions and results, and the owner's subsequent approval evidence. Keep private
+provenance, private review context and rejection details on the private side only. Once the
+trusted scans pass, the designated owner explicitly approves the exact candidate SHA or
+ordered commit range, prospective base SHA, content and metadata digest, and destination while
+the request is still private. A changed revision, base, patch, metadata or destination
+invalidates that approval and requires fresh scans and review.
+
+No outward write, including a public draft branch or pull request, occurs until the exact
+prospective disclosure has passed the gate and has explicit owner approval. The gate may
+then publish only that approved clean branch and create a public draft pull request; it
+never automatically merges it or submits an upstream contribution.
+
+### 19.7.3 Fail-closed publication gate
+
+Use trusted policy and scanner revisions independent of the candidate. Scan the prospective
+full public tree; every newly reachable commit, including history-only and deleted content;
+filenames; commit author and committer identities and messages; pull request title and body;
+documentation; generated artifacts; and material referenced by binary or large-file pointers.
+The gate detects personal information, credentials, private identifiers, hostnames, paths,
+operational and customer data, and environment-specific configuration. General detectors and
+a private exact-pattern set are both required for outward promotion. Keep exact patterns
+outside public history. Missing or failed checks, required pattern configuration, or
+unscannable material block publication.
+
+Private-only path exclusions are taken from trusted policy on the approved base, changed
+only in a separately reviewed policy change, and enforced as absences in the prospective
+public tree. A candidate may not change the policy that assesses its own promotion. Do not
+print matching values, sensitive paths or unredacted diagnostics in public logs.
+
+Test redaction, missing-pattern failure, metadata, history-only leakage and private-path
+exclusion. Run the gate entirely on the private side before any public upload and make
+least-privilege public write credentials available only to the approved promoter. Re-scan
+the exact public pull request head before marking it ready or merging; enforce the passing
+scan and approval with branch protection, stale-approval dismissal and review of the
+latest pushed revision. A draft-reversion gate is supplemental, not a substitute for
+pre-publication approval. No outward sweep, mirror push or promotion is triggered merely by
+opening or synchronizing a private pull request. No bypass when a gate is unavailable,
+failed or inconclusive.
+
+### 19.7.4 Integration and verification
+
+Inward synchronization and outward promotion use independent pull requests, a single serialized
+integrator and explicit ref checks. A sanitized public contribution is submitted to the
+canonical upstream only after the public pull request passes its checks and the owner
+separately authorizes the upstream submission. Verify repository visibility, ancestry,
+synchronization direction, scan evidence, test results and deployed pin; report any
+unverified safeguard.
