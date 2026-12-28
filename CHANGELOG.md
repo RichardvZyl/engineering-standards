@@ -24,13 +24,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
-## [0.24.0] - 2026-12-21
+## [0.25.0] — 2026-12-28
 
 ### Standards
 
 - Standard 00 requires changes to follow owning repository conventions and directs consumers to the governing standard.
 - Standard 05 makes the current standard or addendum sufficient for applying a rule and treats decision history as optional reading.
 - Standard 14 requires one canonical shared skill source and verification across installed agent paths.
+
+## [0.24.0] — 2026-12-20
+
+### Changed — `standards/` (`standards/VERSION` `0.23.0` → `0.24.0`)
+
+- **Standard `10.9` (`standards/10-repository-and-worktree-layout.md`):** the mandatory safe
+  prune-and-sync now has two explicit lifecycle points — before creating a worktree and
+  immediately after opening a pull request. Safe pruning is limited to stale remote-tracking
+  references; local branches and worktrees are never deleted as part of it, and divergence is
+  reported rather than forced.
+- **Standard `10.11` and `standards/skills/repository-worktrees/SKILL.md`:** align the review
+  checklist and agent order of work with the post-pull-request safe sync.
 
 ## [0.23.0] — 2026-12-20
 

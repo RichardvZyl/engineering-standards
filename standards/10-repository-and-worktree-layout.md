@@ -216,15 +216,17 @@ workflows. Work there stays on the single allowed trunk, or is not done in that 
 at all. The exemption is policy-driven and generic; it is not a licence to skip
 `fully-merged` on ordinary project repositories. See **10.12**.
 
-## 10.9 Sync with origin before any create, read, update, or delete
+## 10.9 Sync with origin before repository operations and after opening a pull request
 
-**Rule.** Before any create, read, update, or delete of repository content, sync `root/` with `origin`:
+**Rule.** Before any create, read, update, or delete of repository content, sync `root/` with `origin`. The same sync is mandatory before creating a worktree and immediately after opening a pull request, even when no other repository content operation is under way:
 
-1. `git fetch origin --prune`.
+1. Safely prune remote-tracking references: `git fetch origin --prune`.
 2. Fast-forward only: `git merge --ff-only origin/<default>`, with `<default>` read from the remote.
-3. If `root/` will not fast-forward, stop. Do not start the create, read, update, or delete.
+3. If `root/` will not fast-forward, stop. Do not start the create, read, update, or delete; after a pull request, report the divergence instead.
 
 A read of a stale base is a read of the wrong repository. The sync is part of the operation. Sibling worktrees are not a substitute for it: their checkouts are not the default branch.
+
+**Safe prune boundary.** `git fetch origin --prune` removes stale remote-tracking references only. It does not delete a local branch, worktree, or commit. Never extend this step into local deletion: local branch and worktree cleanup happen only after commit reachability, open pull requests, and active worktrees are checked under section 10.6 and [`03`](./03-engineering-hygiene.md).
 
 ## 10.10 Exploring a repository reads `root/` only
 
@@ -244,7 +246,8 @@ A sibling worktree is unmerged work. It is not the repository. Read or change a 
       repository directory — never as the canonical store in AppData/Local.
 - [ ] The base has no local commits and no uncommitted changes.
 - [ ] The branch checked out in `root/` is the remote's default branch, and it was not switched.
-- [ ] Before any create, read, update, or delete, `root/` was fetched and fast-forwarded to `origin/<default>`.
+- [ ] Before any create, read, update, or delete, `root/` was safely pruned and fast-forwarded to `origin/<default>`.
+- [ ] After every pull request was opened, `root/` was safely pruned and synced by fetching with `--prune` and fast-forwarding to `origin/<default>`; divergence was reported rather than forced.
 - [ ] Exploration of the repository read `root/` only, unless the task named a worktree or was about the worktrees themselves.
 - [ ] The base's default branch is a fast-forward of origin's default branch.
 - [ ] Unfinished work is in a worktree, not in the base.
@@ -255,7 +258,7 @@ A sibling worktree is unmerged work. It is not the repository. Read or change a 
 - [ ] Any deliberately old base is stated in the branch name or the pull request.
 - [ ] Every worktree whose work is merged or abandoned has been removed **and** pruned, leaving no
       entry under `.git/worktrees`.
-- [ ] No prune was run while a worktree's commits were unaccounted for, and nothing was removed
+- [ ] No prune was run while a worktree's commits were unaccounted for, no local branch or worktree deletion was treated as part of a fetch prune, and nothing was removed
       without a verified archive.
 - [ ] No code exists or runs outside its own repository: no staging folder, no source held only
       inside WSL, a VM or a container (10.14).

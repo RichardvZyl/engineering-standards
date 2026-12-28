@@ -34,12 +34,13 @@ Load those only when their descriptions match the task. Do not load the rest of 
 
 1. The repository directory holds the base and every worktree as siblings. The base is named root. Worktrees are not nested in the base, not inside a worktrees container, and not outside the repository directory. Add one from the base with a sibling path.
 2. Do not edit or commit in the base. It tracks origin, fast-forward only. Unfinished work lives in a worktree.
-3. Before creating a branch or worktree: fetch and prune, ask about open pull requests against the trunk and wait, fast-forward the base, branch from the remote ref. Read the trunk's name from the remote. A deliberately old base is named as such.
-4. Removing a worktree is your obligation, and prune order matters. Never prune while that worktree's commits are unaccounted for. When true git-directory isolation is required, use a separate clone, not a worktree.
-5. Agent session state lives in .session/ under the repository directory, keyed by provider, model, and session id. Not in the vendor's per-user cache.
-6. fully-merged is the integration tip. Create it when missing, as a fast-forward of the remote default trunk, on repositories that accept feature work. Trunk-only repositories with a recorded policy do not. No code lives or runs outside its own repository. A long-running service starts from a merged release build.
-7. No stray branches (10.12). A trunk-only repository never receives a non-default branch from an agent. On every other repository, a branch is a linked worktree beside root, with fully-merged as the integration tip. No parking branch. A bypass or admin right is not permission. An exception is only the direct authorization Conventions first already requires.
-8. Apply the outage exception only as that section writes it. Do not generalize it, and do not copy any machine path out of it.
+3. Before creating a branch or worktree: fetch and safely prune remote-tracking refs, ask about open pull requests against the trunk and wait, fast-forward the base, branch from the remote ref. Read the trunk's name from the remote. A deliberately old base is named as such.
+4. Immediately after opening a pull request, sync the base again the same safe way: fetch with prune, fast-forward only, and stop and report if it will not fast-forward. Never delete local branches or worktrees as part of that prune.
+5. Removing a worktree is your obligation, and prune order matters. Never prune while that worktree's commits are unaccounted for. When true git-directory isolation is required, use a separate clone, not a worktree.
+6. Agent session state lives in .session/ under the repository directory, keyed by provider, model, and session id. Not in the vendor's per-user cache.
+7. fully-merged is the integration tip. Create it when missing, as a fast-forward of the remote default trunk, on repositories that accept feature work. Trunk-only repositories with a recorded policy do not. No code lives or runs outside its own repository. A long-running service starts from a merged release build.
+8. No stray branches (10.12). A trunk-only repository never receives a non-default branch from an agent. On every other repository, a branch is a linked worktree beside root, with fully-merged as the integration tip. No parking branch. A bypass or admin right is not permission. An exception is only the direct authorization Conventions first already requires.
+9. Apply the outage exception only as that section writes it. Do not generalize it, and do not copy any machine path out of it.
 
 ## Do not
 
@@ -49,4 +50,4 @@ Load those only when their descriptions match the task. Do not load the rest of 
 
 ## Done when
 
-- [ ] The checklist in section 10.9 is true of the layout you just changed.
+- [ ] The checklist in section 10.11 is true of the layout you just changed.
