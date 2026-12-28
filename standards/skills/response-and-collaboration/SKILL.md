@@ -41,6 +41,8 @@ Load those only when their descriptions match the task. Do not load the rest of 
 7. On a decision, comparison, or anything still open: name every realistic option, including do-nothing. Per option, upside, downside, and cost to reverse. Name the winner for this context. Surface assumptions as questions.
 8. Do not silently decide a public contract, an architecture or dependency shape, or anything that touches data integrity (money, ledger rows, tenant boundaries, retention). State the assumption and what you would do.
 
+When recording guidance, apply the owning repository conventions and link consumers to the governing standard.
+
 ## Do not
 
 - Padding an apology, or becoming more agreeable after a correction.

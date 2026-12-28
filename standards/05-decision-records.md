@@ -108,6 +108,10 @@ rejected options are the part a future reader needs, because their question is a
 - **Contradictions between records are recorded, not silently resolved.** Where two accepted
   records disagree, say so in both and resolve it deliberately in a third.
 
+## Applying a current rule
+
+**Rule.** The current governing standard or its addendum contains the requirements, scope, and exceptions needed to apply the rule. Skills and runbooks link to that source. An architecture decision record preserves the rationale and decision history and is optional reading when applying the current rule.
+
 ## Index
 
 `docs/adr/README.md` lists every record with its number, title, status and cost to reverse. It is

@@ -61,6 +61,10 @@ entry and one link, not discovering a new convention.
 - Never replace a link without first confirming it is genuinely dangling. If it resolves to real
   content, stop.
 
+### Shared skill installations
+
+**Rule.** Each shared skill has one maintained source in the configured canonical skills catalog. Agent installations resolve to that source through links or harness-supported references. An installed link resolves to the canonical integration checkout. Temporary review worktrees do not serve as installed skill sources. Verify the resolved target and entry file after wiring and apply the same check to every configured agent installation.
+
 ## 14.2 Files worth keeping go in the active worktree's `documents` folder
 
 **Rule.** A keepable file that no other standard owns — an agent note, a session brief, a note meant to
