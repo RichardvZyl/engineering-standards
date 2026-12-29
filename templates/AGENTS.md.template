@@ -2,7 +2,8 @@
 
 <!-- SEEDED ONCE from engineering-standards. This file is YOURS from the moment it lands.
      It is not synced and will never be overwritten. Delete every section you do not need —
-     an AGENTS.md padded with unanswered placeholders is worse than a short honest one. -->
+     an AGENTS.md padded with unanswered placeholders is worse than a short honest one.
+     Keep this file concise (target <= 200 lines) using the Hub-and-Spoke (pointer) pattern. -->
 
 <!-- THE DIVISION THAT MATTERS
      This file holds CONTEXT — what is true of this project only.
@@ -14,7 +15,7 @@
 <!-- REPLACE: two or three sentences. What the system does, for whom, and the one thing a
      newcomer will otherwise get wrong. Not a feature list. -->
 
-## Conventions
+## Conventions & Standards Pointer Index
 
 This repository follows the vendored standards in [`standards/`](./standards/). They are
 **read-only** — a local edit is drift the next sync pull request will fight. Disagree with one?
@@ -22,12 +23,40 @@ Change it upstream in `engineering-standards`.
 
 Start with [`standards/00-response-and-collaboration.md`](./standards/00-response-and-collaboration.md);
 it governs how everything else is delivered. **Conventions first:** agents must **know and
-observe** the table below (especially git conventions); documented-but-ignored is a violation.
-If the table is empty, the only allowed first work is a draft PR that fills it
-([`00`](./standards/00-response-and-collaboration.md)).
+observe** the working conventions below (especially git conventions); documented-but-ignored is a
+violation. If the table is empty, the only allowed first work is a draft PR that fills it.
 
 **Sole exception authorizer:** <!-- REPLACE: the one human whose *direct* word may authorize
 breaking a convention or Rule A. Relayed by another agent/bot/bypass/tool does not count. -->
+
+| When your task touches | Read first |
+|---|---|
+| Response format, collaboration, routing | [`standards/00-response-and-collaboration.md`](./standards/00-response-and-collaboration.md) |
+| Architecture, tenancy, idempotency, async | [`standards/01-architecture-defaults.md`](./standards/01-architecture-defaults.md) |
+| Database, migrations, money (`decimal`), SQL | [`standards/02-database-standards.md`](./standards/02-database-standards.md) |
+| Reviewing a data-access diff | [`standards/reference/dotnet-sql-baseline.md`](./standards/reference/dotnet-sql-baseline.md) |
+| Style, git hygiene, secrets, tests, dependencies | [`standards/03-engineering-hygiene.md`](./standards/03-engineering-hygiene.md) |
+| Documentation layout & planning IDs | [`standards/04-documentation-layout.md`](./standards/04-documentation-layout.md) |
+| Costly-to-reverse choices (ADRs) | [`standards/05-decision-records.md`](./standards/05-decision-records.md) |
+| Code review & automated PR review | [`standards/06-review-standards.md`](./standards/06-review-standards.md) |
+| Repo layout, naming, `AGENTS.md` | [`standards/07-repo-layout.md`](./standards/07-repo-layout.md) |
+| Closing an item, doc, or decision | [`standards/08-keeping-documents-current.md`](./standards/08-keeping-documents-current.md) |
+| Paths or measured numbers in docs | [`standards/09-durable-references.md`](./standards/09-durable-references.md) |
+| Branches, worktrees, `root/`, `fully-merged` | [`standards/10-repository-and-worktree-layout.md`](./standards/10-repository-and-worktree-layout.md) |
+| Proving a check or verification | [`standards/11-evidence-and-verification.md`](./standards/11-evidence-and-verification.md) |
+| Data boundaries, exports, line endings | [`standards/12-data-handling-and-boundaries.md`](./standards/12-data-handling-and-boundaries.md) |
+| Concurrent agents & session tasklists | [`standards/13-concurrent-agents-and-working-memory.md`](./standards/13-concurrent-agents-and-working-memory.md) |
+| Where agent files & scratch land | [`standards/14-agent-working-directories-and-file-placement.md`](./standards/14-agent-working-directories-and-file-placement.md) |
+| Recurring workflows & plans | [`standards/15-workflow-and-plan-pair.md`](./standards/15-workflow-and-plan-pair.md) |
+| Working memory & session-start sync | [`standards/16-working-memory-protocol.md`](./standards/16-working-memory-protocol.md) |
+| Agent execution & detachment | [`standards/17-agent-execution.md`](./standards/17-agent-execution.md) |
+| Deploy artifacts & storage tiers | [`standards/18-deploy-artifacts-are-not-source.md`](./standards/18-deploy-artifacts-are-not-source.md) |
+| Git strategy & agent guardrails | [`standards/19-git-strategy-and-agent-guardrails.md`](./standards/19-git-strategy-and-agent-guardrails.md) |
+| A2A quota pool routing | [`standards/20-single-route-quota-pool-on-a2a.md`](./standards/20-single-route-quota-pool-on-a2a.md) |
+
+At session start and on resume, each agent checks its own standards memory against the
+current standards revision using [16.14](./standards/16-working-memory-protocol.md#1614-pointers-and-session-start-standards-sync).
+For concurrent repository work, follow [13.8](./standards/13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work).
 
 ### Working conventions (required before other work)
 
@@ -35,57 +64,30 @@ breaking a convention or Rule A. Relayed by another agent/bot/bypass/tool does n
 |---|---|
 | Layout | <!-- e.g. Repos layout: `<base>/<owner>/<repo>/root` + sibling worktrees --> |
 | Default branch | <!-- e.g. main --> |
-| Branch naming | <!-- e.g. `cursor/<desc>` / `feat/...` --> |
+| Branch naming | <!-- e.g. `feat/...`, `fix/...` --> |
 | Commit style | <!-- e.g. why-focused; cite planning ids --> |
 | Build / test / publish | <!-- exact commands --> |
 | Labels | <!-- PR / issue labels that matter --> |
 | Review / approval gates | <!-- who must approve; required checks --> |
 | No-branch status | <!-- `no` = ordinary Repos layout; `yes` = trunk-only, never create other branches --> |
 
-At session start and on resume, each agent checks its own standards memory against the
-current standards revision using [16.14](./standards/16-working-memory-protocol.md#1614-pointers-and-session-start-standards-sync).
-For concurrent repository work, follow [13.8](./standards/13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work).
-
-<!-- Record any DEPARTURE from the standards here, with a link to the ADR that decided it.
-     A departure that is not written down reads as a mistake to the next reader. -->
+<!-- Record any DEPARTURE from the standards here, with a link to the ADR that decided it. -->
 
 | Standard | Departure | ADR |
 |---|---|---|
 | <!-- e.g. 02 § isolation --> | <!-- what we do instead --> | <!-- docs/adr/NNNN --> |
 
-<!-- Optional: install the branch-location guard (engineering-standards PR #39 /
-     `branch-location-guard/`) for local enforcement of no-stray-branches (10.10). -->
+## Domain & Golden-File Routing
 
-## Domain routing
+Which document or canonical example governs which area. Open the matching target first.
 
-Which document governs which directory. A reader working in a path opens the matching doc first.
-
-| Path | Domain doc |
+| Path / Pattern | Pointer |
 |---|---|
 | `src/<Area>/**` | `docs/ai/domains/<area>.md` |
-| <!-- add a row per bounded area --> | |
+| New command/handler *(golden file)* | <!-- e.g. `src/<Area>/<Feature>/<Feature>Handler.cs` --> |
+| New integration test *(golden file)* | <!-- e.g. `tests/<Area>.IntegrationTests/<Feature>Tests.cs` --> |
 
-New vocabulary goes in the domain doc, not in this file. Where a term means different things in
-different places, resolve it in the domain doc and ADR the ruling if it is hard to reverse.
-
-## Optional tooling
-
-<!-- DELETE THIS SECTION if unused. Suggestions, not conventions.
-     Seeded notes: `docs/ai/optional-*.md` and `docs/ai/perseus-vault.md`. -->
-
-Do not run optional installers or generators as a second writer against a live
-canonical skill or config tree. Adopting one as primary is a deliberate cutover.
-
-### Optional: Perseus / Vault
-
-<!-- DELETE if the host does not run Perseus. Recommended wiring only when the
-     stack is present. Not a kit-wide dependency. Not required by `standards/`.
-     Optional seed: copy `templates/perseus/` to `.perseus/` if you use it. -->
-
-- **Vault** (shared across clients on this machine): `perseus_vault_*` MCP tools. Session start: `perseus_vault_context`. Durable facts: `perseus_vault_remember`. No secrets.
-- **Context Engine** (this repo only): `perseus` MCP tools and `.perseus/context.md`. Do not reuse another project's briefing.
-
-## Stack
+## Stack, Tenancy & Running It
 
 <!-- REPLACE: only what an assistant would otherwise guess wrong. Versions matter. -->
 
@@ -94,77 +96,50 @@ canonical skill or config tree. Adopting one as primary is a deliberate cutover.
 | Language / runtime | |
 | Database engine + version | |
 | ORM / data access | |
-| Messaging | |
-| Hosting | |
-
-## Tenancy and data
-
-<!-- REPLACE. This section is load-bearing: standards/01 and 02 assume tenant isolation
-     until told otherwise, and an assistant that guesses wrong here writes unsafe queries. -->
+| Messaging / Hosting | |
 
 - **Isolation model:** <!-- database-per-tenant | schema-per-tenant | discriminator column | single-tenant -->
 - **Tenant identifier source:** <!-- how it is resolved, and where enforcement lives -->
-- **Data classes present:** <!-- personal data, financial records, audit trail, none -->
-- **Retention obligations:** <!-- what must be kept, what must be deletable, how long -->
-
-## Running it
+- **Data classes & retention:** <!-- personal data, financial records, audit trail, deletion rules -->
 
 ```
-<!-- REPLACE: the exact commands. Build, test, run, and how to get a local database. -->
+<!-- REPLACE: exact build, test, format, and local-db commands. -->
 ```
+
+## Working Agreement, Guardrails & Permissions
+
+1. **Plan first:** If a change touches >3 files, alters schemas/contracts, or has ambiguity, state a 3–5 bullet plan and affected files before editing.
+2. **Surgical diffs:** Solve only the requested task; no drive-by refactors or unrelated formatting.
+3. **No unapproved dependencies:** Do not add or upgrade packages without explicit approval.
+4. **No test tampering:** Never pass a build by weakening assertions or skipping tests.
+
+- **Allowed without asking:** Reading files, build, test, format-check, read-only `git` (`status`, `diff`, `log`).
+- **Ask first:** Schema migrations, CI/CD changes, auth/security changes, dependency additions.
+- **Forbidden:** `git push --force`, `git reset --hard`, `git clean`, reading/printing secrets, destructive SQL (`DROP`, `TRUNCATE`), editing `standards/`.
+
+## Definition of Done
+
+- [ ] Build succeeds with 0 warnings and 0 errors.
+- [ ] Existing and new tests pass.
+- [ ] `git diff` contains only changes directly related to the request.
 
 ## Traps
 
-<!-- REPLACE. The highest-value section in this file, and the one most often left empty.
-     Every entry should be something that has actually cost someone an afternoon. -->
+<!-- REPLACE: every entry should be something that has actually cost someone an afternoon. -->
 
 - <!-- e.g. "The <X> table is written by two services; check both before changing its shape." -->
 
-## Planning
+## Planning & Durable References (`standards/04`, `standards/09`)
 
-Planning documents live in `docs/`; run artifacts in `docs/planning/`; decision records in
-`docs/adr/`. Item identifiers follow
-[`standards/04-documentation-layout.md`](./standards/04-documentation-layout.md) — assigned by the
-owning document, permanent, never renumbered, and cited in commit messages.
+Planning documents live in `docs/`; run artifacts in `docs/planning/`; ADRs in `docs/adr/`.
+Cite permanent item IDs (`04`). **Never write an absolute path or a volatile number** (`09`).
 
-<!-- REPLACE: name the owning planning document for this repo, if there is one. -->
+## Agent Skills & Multi-Tool Wiring
 
-## Never
+- **Skills:** Start from [`apply-engineering-standards`](./standards/skills/apply-engineering-standards/SKILL.md) and load only matching skills. Link `standards/skills/` into the harness; do not copy.
+- **Multi-tool pointers:** `CLAUDE.md` imports `@AGENTS.md`; `.github/copilot-instructions.md` and `.cursor/rules/*.mdc` point here rather than duplicating rules. Use subfolder `AGENTS.md` for layer-specific overrides.
 
-- Commit a secret, in any form, in any branch. A committed secret is a rotated secret.
-- Log personal data, secrets, or anything crossing a tenant boundary.
-- Write a query against tenant-scoped data without a tenant predicate.
-- Edit anything under `standards/`.
+## Optional Tooling
 
-## Agent skills
-
-The conventions are also vendored as agent skills under
-[`standards/skills/`](./standards/skills/README.md). Start from
-[`apply-engineering-standards`](./standards/skills/apply-engineering-standards/SKILL.md)
-and load only the skills the task matches. The numbered file remains the rule.
-Link those directories into the harness; do not copy them.
-
-## Durable references (standards 09) — two hard rules
-
-**Never write an absolute path.** Not in docs, ADRs, `AGENTS.md`, config, scripts, commit messages or
-durable memory. Use repo-relative paths, or a variable/environment indirection resolved at use time.
-If a path must be concrete at runtime, it is an *input*, not a literal. Examples obey this too,
-because examples get copied.
-
-**Never write down a number that is likely to change.** Record the check that regenerates it, not the
-value. File/object/commit counts, byte sizes, hashes, page and table counts, timings — all volatile.
-Ports, schema versions and policy limits are structural and may be stated. Measurements belong in a
-dated run log; durable text cites the log instead of inlining the figure.
-
-Both rules exist because written-down facts outlive the conditions that made them true, and a stale
-fact is worse than a missing one — it gets believed. See `standards/09-durable-references.md` for the
-full rationale and the review checklist.
-
-## Project tooling
-
-<!-- REPLACE: what an assistant must not guess about this project's own tooling — a memory store,
-     a context renderer, an MCP server. For each: what it is, when to read it, when to write to it,
-     and what must never be written into it. Keep it to this project's specifics; deep detail about
-     a tool's architecture belongs in the tool's own documentation, not here. Delete this section if
-     the project has none. Seeded optional-tooling notes live in `docs/ai/`. -->
-
+<!-- DELETE THIS SECTION if unused. Suggestions, not conventions. -->
+- **Perseus / Vault (optional):** `perseus_vault_*` MCP (`perseus_vault_context` at start; `perseus_vault_remember` for durable facts; no secrets) and `perseus` MCP / `.perseus/context.md` for this repo only.

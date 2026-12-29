@@ -40,6 +40,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
 
+## [0.25.0] — 2026-12-29
+
+### Added — `standards/` (`standards/VERSION` `0.24.0` → `0.25.0`)
+
+- **Standard `07` (`standards/07-repo-layout.md`):** codified the **hub-and-spoke
+  (pointer) pattern** for `AGENTS.md` — concise routing hub (target <= 200 lines),
+  standards & documentation pointer index, multi-tool pointer wiring (`CLAUDE.md`
+  `@AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.mdc`), scoped
+  subfolder `AGENTS.md` overrides, glob-triggered rules, golden-file pointers, and
+  Git-as-SOT for public standards (MCP `standards_get` + raw GitHub fallback; object
+  storage for private/large estate docs only).
+- **`standards/skills/repo-layout/SKILL.md`:** aligned step 4 with the hub-and-spoke
+  `AGENTS.md` pattern, Git-SOT rule, and multi-tool/golden-file pointers.
+
+### Added — repository (not vendored; `standards/VERSION` unchanged)
+
+- **`.github/workflows/pages.yml`:** publish `standards/` and `README.md` to GitHub
+  Pages on push to `main` (and `workflow_dispatch`) for human browsing.
+
+### Changed — `templates/` (seeded once; not vendored)
+
+- **`templates/AGENTS.md.template`:** refactored into a hub-and-spoke template with a
+  complete **Standards & Documentation Pointer Index** (`00`–`20` + SQL review baseline),
+  working agreement & guardrails, permissions & safety boundaries, golden-file pointers,
+  multi-tool wiring note, and definition of done.
+
 ## [0.24.0] — 2026-12-20
 
 ### Changed — `standards/` (`standards/VERSION` `0.23.0` → `0.24.0`)
