@@ -13,6 +13,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added — `standards/` (`standards/VERSION` `0.20.0` → `0.21.0`)
+
+- **Standard `18.7` (`standards/18-deploy-artifacts-are-not-source.md`):** storage tiers
+  stated by drive type, never by drive letter — logs on rotational media only (never on
+  any solid-state drive), only hot-path service bundles on the primary solid-state
+  volume, harnesses and interactive files on their own tier; configured
+  deploy/runtime/log roots resolve each tier at use time. Recorded in
+  [`docs/adr/0003-storage-tiers-by-drive-type.md`](docs/adr/0003-storage-tiers-by-drive-type.md).
+  This supersedes the prior guidance placing data/logs under the service tree.
+  Review checklist moves to `18.8` with a storage-tier row.
+- **`docs/adr/0003-storage-tiers-by-drive-type.md`:** new Architecture Decision Record
+  (Accepted, Costly, 2026-12-05) with Context, Options considered (including do-nothing),
+  Decision, and Consequences; indexed in `docs/adr/README.md` in the same change.
+- **`standards/skills/deploy-artifacts/SKILL.md`:** step 7 applies the storage-tier rule
+  and the done-when gate points at the renumbered checklist (`18.8`).
+
 ### Added — repository (not vendored; `standards/VERSION` unchanged)
 
 - **`.github/workflows/release-on-version-bump.yml`:** on every `standards/VERSION`
@@ -23,6 +39,36 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   moves an existing tag or release; marks pre-release versions with GitHub's
   prerelease flag; manual `workflow_dispatch` can backfill a missing Release for an
   existing tag and supports a dry run.
+
+## [0.25.0] — 2026-12-29
+
+### Added — `standards/` (`standards/VERSION` `0.24.0` → `0.25.0`)
+
+- **Standard `00` (`standards/00-response-and-collaboration.md`) & `response-and-collaboration` skill:**
+  require a plain-language one-liner with no acronyms instead of raw error codes; scope
+  the manager-only delegation rule to Grok bots only (all other agents perform their
+  assigned work and may use advisor/A2A skills when sensible).
+- **Standard `07` (`standards/07-repo-layout.md`):** codified the **hub-and-spoke
+  (pointer) pattern** for `AGENTS.md` — concise routing hub (target <= 200 lines),
+  standards & documentation pointer index, multi-tool pointer wiring (`CLAUDE.md`
+  `@AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.mdc`), scoped
+  subfolder `AGENTS.md` overrides, glob-triggered rules, golden-file pointers, and
+  Git-as-SOT for public standards (MCP `standards_get` + raw GitHub fallback; object
+  storage for private/large estate docs only).
+- **`standards/skills/repo-layout/SKILL.md`:** aligned step 4 with the hub-and-spoke
+  `AGENTS.md` pattern, Git-SOT rule, and multi-tool/golden-file pointers.
+
+### Added — repository (not vendored; `standards/VERSION` unchanged)
+
+- **`.github/workflows/pages.yml`:** publish `standards/` and `README.md` to GitHub
+  Pages on push to `main` (and `workflow_dispatch`) for human browsing.
+
+### Changed — `templates/` (seeded once; not vendored)
+
+- **`templates/AGENTS.md.template`:** refactored into a hub-and-spoke template with a
+  complete **Standards & Documentation Pointer Index** (`00`–`20` + SQL review baseline),
+  working agreement & guardrails, permissions & safety boundaries, golden-file pointers,
+  multi-tool wiring note, and definition of done.
 
 ## [0.24.0] — 2026-12-20
 

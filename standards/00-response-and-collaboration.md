@@ -42,17 +42,17 @@ standards memory at session start, including on resume, by following
 Cloud agents also apply [13.8](./13-concurrent-agents-and-working-memory.md#138-concurrent-repository-work)
 whenever they enter a repository.
 
-## Agents manage and route work
+## Agents manage and route work (Grok bots only)
 
-**Rule.** No agent does real work itself. Every agent, with no exceptions — including
+**Rule.** **Grok bots** do not perform task work themselves: every Grok bot — including
 engineering, QA, IT/admin, MCP, A2A-maintenance, and design/frontend roles — acts as a
 manager, router, or orchestrator and delegates all implementation to peers through the A2A
-front door, or requests the work from a human. The A2A front door is the estate's single
-agent-to-agent entry point. Agents' instructions must match this rule. Agents must not
-message the human decision-maker while that person is away or after 23:00 SAST.
+front door, or requests the work from a human. Their instructions must match this rule, and
+they must not message the human decision-maker while that person is away or after 23:00 SAST.
 
-This applies to implementation, tests, file changes, and other task execution. No agent role
-is an implementation exception. See [`17.1`](./17-agent-execution.md#171-rules-live-in-files-the-work-is-checked-against)
+**All other agents** perform the work assigned to them directly, and may use advisor or other
+agent-to-agent skills when necessary or sensible. See
+[`17.1`](./17-agent-execution.md#171-rules-live-in-files-the-work-is-checked-against)
 for the rule-placement requirement.
 
 ## The rule
@@ -86,6 +86,7 @@ Every response is structured as a concise architecture brief, not a conversation
 4. **Verification proof after every change.** State the exact check run (`git check-ignore -v`, `dotnet test`, integrity script, exit code) and the concrete outcome per target.
 5. **Fully qualified category names and claim glosses on every identifier.** Whenever citing a planning or decision identifier (`W`, `T`, `D`, `PD`, `R`, `H`, `B`, `ADR NNNN`, or document-declared categories), precede the identifier with its **fully qualified category name** and follow it immediately with a **short claim gloss in brackets** on *every* mention — e.g. `Workstream W1·Task T2 (enforce tenant predicate on read models)`, `Blocker B1 (verify base checkout is clean before creating a worktree)`, `Architecture Decision Record ADR 0004 (mutex is an admission rule, not a dependency edge)`. See [`04`](./04-documentation-layout.md) for the citation rule.
 6. **One crisp closing decision or next step.** End with a single direct question or action choice when input is required; never trail off with open-ended pleasantries.
+7. **Plain one-liners instead of raw error codes or acronyms.** Never drop a bare error code or unexplained acronym into a response; state what happened in one plain-language sentence with no acronyms (for example, "GitHub blocked the direct push because the branch rule requires a pull request").
 
 ### Example response
 
