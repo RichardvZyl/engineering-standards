@@ -1,0 +1,46 @@
+#!/bin/sh
+# Pre-push PII and private-file gate for public repositories.
+# Install with:  git config core.hooksPath .githooks
+
+fail=0
+say() { printf '%s\n' "$*"; }
+bad() { printf '  FAIL  %s\n' "$*"; fail=1; }
+ok()  { printf '  ok    %s\n' "$*"; }
+
+say ""
+say "pre-push PII checks"
+say "-------------------"
+
+# 1. The private PII pattern dictionary must never be tracked.
+if git ls-files --error-unmatch .content-guard-patterns.json >/dev/null 2>&1; then
+  bad ".content-guard-patterns.json is TRACKED - it must never be committed"
+else
+  ok "private pattern set is not tracked"
+fi
+
+# 2. No private working files or private/ tree.
+if [ -n "$(git ls-files '*.private.*' 'private/')" ]; then
+  bad "private files (*.private.* or private/) are tracked"
+else
+  ok "no private working files tracked"
+fi
+
+# 3. Run the fail-closed content guard.
+if [ -f scripts/content-guard.py ]; then
+  if python3 scripts/content-guard.py >/tmp/cg.$$ 2>&1 || python scripts/content-guard.py >/tmp/cg.$$ 2>&1; then
+    ok "content guard clean ($(head -1 /tmp/cg.$$))"
+  else
+    bad "content guard FAILED:"
+    sed 's/^/        /' /tmp/cg.$$
+  fi
+  rm -f /tmp/cg.$$
+fi
+
+say ""
+if [ "$fail" -ne 0 ]; then
+  say "Push blocked. Resolve the PII/private-file findings above before pushing."
+  say ""
+  exit 1
+fi
+
+exit 0

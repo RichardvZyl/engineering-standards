@@ -1,0 +1,77 @@
+# Inward Upstream-to-Private Sync Workflow (Template — Standard 19.7.1)
+# Copy into .github/workflows/sync-public-to-private.yml on public-<component>.
+# Whenever public-<component>'s default branch advances (e.g. via Sync Fork with upstream),
+# this workflow pushes the synced commits to a branch on private-<component> and opens or
+# updates a draft Pull Request into private-<component>'s integration branch.
+#
+# Required repository variable:
+#   PRIVATE_MIRROR_REPO    - "<owner>/private-<component>" (e.g. "acme/private-example-tool")
+#   PRIVATE_DEFAULT_BRANCH - Optional target branch on private-<component> (defaults to "main")
+# Required repository secret:
+#   PRIVATE_MIRROR_SYNC_TOKEN - Fine-grained PAT with Contents: Write and Pull Requests: Write
+#                               scoped strictly to PRIVATE_MIRROR_REPO.
+
+name: Sync Public Fork to Private Downstream
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-public-to-private-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync-to-private-pr:
+    name: Open/Update Upstream Sync PR on Private Repo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout public fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push sync branch and open draft PR in private downstream
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_MIRROR_SYNC_TOKEN }}
+          PRIVATE_REPO: ${{ vars.PRIVATE_MIRROR_REPO }}
+          TARGET_BRANCH: ${{ vars.PRIVATE_DEFAULT_BRANCH || 'main' }}
+          SYNC_BRANCH: sync/from-public-main
+        run: |
+          if [ -z "$GH_TOKEN" ] || [ -z "$PRIVATE_REPO" ]; then
+            echo "::error::PRIVATE_MIRROR_SYNC_TOKEN secret and PRIVATE_MIRROR_REPO variable are required."
+            exit 1
+          fi
+
+          gh auth setup-git
+          gh repo clone "$PRIVATE_REPO" ../private-mirror -- --no-single-branch
+
+          git -C ../private-mirror remote add public-source "$(pwd)"
+          git -C ../private-mirror fetch public-source HEAD:refs/heads/"$SYNC_BRANCH" --force
+
+          AHEAD=$(git -C ../private-mirror rev-list --count "origin/${TARGET_BRANCH}..${SYNC_BRANCH}" || echo "0")
+          if [ "$AHEAD" = "0" ]; then
+            echo "Private downstream is already up to date with public fork."
+            exit 0
+          fi
+
+          git -C ../private-mirror push origin "$SYNC_BRANCH" --force-with-lease
+
+          EXISTING=$(gh pr list --repo "$PRIVATE_REPO" --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            echo "Updated existing sync PR #${EXISTING} in ${PRIVATE_REPO}."
+          else
+            gh pr create \
+              --repo "$PRIVATE_REPO" \
+              --base "$TARGET_BRANCH" \
+              --head "$SYNC_BRANCH" \
+              --draft \
+              --title "chore(sync): merge upstream updates from ${GITHUB_REPOSITORY}" \
+              --body "Automated inward sync from \`${GITHUB_REPOSITORY}\` (\`${GITHUB_SHA}\`) per Standard 19.7.1. Review and merge to keep the private downstream aligned with upstream."
+          fi
