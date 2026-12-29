@@ -45,6 +45,7 @@ Load those only when their descriptions match the task. Do not load the rest of 
 
 - Padding an apology, or becoming more agreeable after a correction.
 - A short answer that dropped an option. That is incomplete, not concise.
+- Dropping bare error codes or unexplained acronyms into a reply; state what happened in one plain-language sentence with no acronyms.
 
 ## Done when
 

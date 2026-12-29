@@ -86,6 +86,7 @@ Every response is structured as a concise architecture brief, not a conversation
 4. **Verification proof after every change.** State the exact check run (`git check-ignore -v`, `dotnet test`, integrity script, exit code) and the concrete outcome per target.
 5. **Fully qualified category names and claim glosses on every identifier.** Whenever citing a planning or decision identifier (`W`, `T`, `D`, `PD`, `R`, `H`, `B`, `ADR NNNN`, or document-declared categories), precede the identifier with its **fully qualified category name** and follow it immediately with a **short claim gloss in brackets** on *every* mention — e.g. `Workstream W1·Task T2 (enforce tenant predicate on read models)`, `Blocker B1 (verify base checkout is clean before creating a worktree)`, `Architecture Decision Record ADR 0004 (mutex is an admission rule, not a dependency edge)`. See [`04`](./04-documentation-layout.md) for the citation rule.
 6. **One crisp closing decision or next step.** End with a single direct question or action choice when input is required; never trail off with open-ended pleasantries.
+7. **Plain one-liners instead of raw error codes or acronyms.** Never drop a bare error code or unexplained acronym into a response; state what happened in one plain-language sentence with no acronyms (for example, "GitHub blocked the direct push because the branch rule requires a pull request").
 
 ### Example response
 
