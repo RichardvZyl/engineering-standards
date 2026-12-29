@@ -45,7 +45,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ### Added — `standards/` (`standards/VERSION` `0.24.0` → `0.25.0`)
 
 - **Standard `00` (`standards/00-response-and-collaboration.md`) & `response-and-collaboration` skill:**
-  require a plain-language one-liner with no acronyms instead of raw error codes.
+  require a plain-language one-liner with no acronyms instead of raw error codes; scope
+  the manager-only delegation rule to Grok bots only (all other agents perform their
+  assigned work and may use advisor/A2A skills when sensible).
 - **Standard `07` (`standards/07-repo-layout.md`):** codified the **hub-and-spoke
   (pointer) pattern** for `AGENTS.md` — concise routing hub (target <= 200 lines),
   standards & documentation pointer index, multi-tool pointer wiring (`CLAUDE.md`
