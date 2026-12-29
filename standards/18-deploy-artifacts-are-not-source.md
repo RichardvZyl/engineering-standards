@@ -169,3 +169,25 @@ cheap signal that this folder is product, not a workspace.
       use `${dev-root}` and configured deploy/runtime roots.
 - [ ] Source edits happened under `${dev-root}/repositories/...` on a worktree, never under
       the deploy tree.
+
+## 18.8 Source-built vs. vendor-prebuilt runtime roots (agent CLIs and harnesses)
+
+**Rule.** Separate **source-built** runtimes from **vendor-prebuilt** tools at the host root:
+
+- **Self-hosted release tree (`${self-hosted-root}/<component>/<sha>/` + `current`):** Reserved
+  strictly for software **built from source** (including downstream forks and source-built agent
+  CLIs/harnesses). Published as immutable release snapshots built from the private repository's
+  `fully-merged` line with `BUILD.json`.
+- **Vendor services tree (`${services-root}/<tool>/`):** Reserved strictly for third-party
+  software where source is **not** maintained locally (vendor-prebuilt packages or binaries).
+  Never install a source-built binary into the vendor services tree.
+
+**When to build an agent CLI or harness from source.** When a vendor's prebuilt distribution
+enforces host-OS sandbox restrictions, execution-alias constraints, or platform limits that block
+normal workstation operation, maintain the upstream under the public/private downstream topology
+(Standard 19.7), build from the private repository's `fully-merged` branch (preferring automated
+CI/release builds from `fully-merged`), and publish the immutable release into
+`${self-hosted-root}/<component>/<sha>/` with a `current` junction and `BUILD.json`.
+
+**Decided. Do not relitigate.** Mixing source-built binaries into the no-source services root
+blurs provenance and breaks uniform release management.

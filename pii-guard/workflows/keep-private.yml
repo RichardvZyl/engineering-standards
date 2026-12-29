@@ -1,0 +1,39 @@
+# Private Repository Visibility Guard (Template — Standard 19.7)
+# Copy into .github/workflows/keep-private.yml on private-<component> (and any private repo).
+# Required repository secret:
+#   VISIBILITY_GUARD_TOKEN - Fine-grained PAT with Administration: Read & Write on the repo.
+
+name: Keep Repository Private
+
+on:
+  public:
+
+permissions:
+  issues: write
+
+jobs:
+  revert-to-private:
+    name: Revert accidental public visibility
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revert repository visibility to private
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.VISIBILITY_GUARD_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::VISIBILITY_GUARD_TOKEN is not configured; cannot auto-revert visibility."
+            exit 1
+          fi
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}" -f private=true
+
+      - name: Open security alert issue
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Security Alert: Private repository was exposed as public" \
+            --body "The repository visibility changed to public and triggered the Keep Repository Private guard. Verify the repository is private again, audit recent commits for secrets or PII, and rotate any exposed credentials."

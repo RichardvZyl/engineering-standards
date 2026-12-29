@@ -38,12 +38,14 @@ Load those only when their descriptions match the task. Do not load the rest of 
 4. After publish, code artifacts are read-only so an in-place edit fails loudly.
 5. Editable ops inputs live outside the immutable code bundle. Code changes are rebuild and republish, never a patch to the running tree.
 6. Every publish writes BUILD.json with the identity the standard requires, and a health or status endpoint can echo it. There is one publish path: build from the integration tip, minify, write the content-addressed folder, then flip current. Do not copy raw sources as the runnable tree.
+7. Publish source-built runtimes (including source-built agent CLIs/harnesses built from `fully-merged` when vendor packages impose host-OS sandbox limits) into the configured self-hosted release tree, never into the vendor-prebuilt services tree (section 18.8).
 
 ## Do not
 
 - Opening the current deploy directory in an editor because it contains a familiar entry file.
 - A second, hand-run publish path that copies the working tree.
+- Installing source-built binaries into the no-source vendor services root.
 
 ## Done when
 
-- [ ] The checklist in section 18.7 holds for the tree you just published or refused to edit.
+- [ ] The checklist in section 18.7 and the runtime-root boundary in section 18.8 hold for the tree you just published or refused to edit.
