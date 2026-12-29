@@ -48,9 +48,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
   (pointer) pattern** for `AGENTS.md` — concise routing hub (target <= 200 lines),
   standards & documentation pointer index, multi-tool pointer wiring (`CLAUDE.md`
   `@AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.mdc`), scoped
-  subfolder `AGENTS.md` overrides, glob-triggered rules, and golden-file pointers.
+  subfolder `AGENTS.md` overrides, glob-triggered rules, golden-file pointers, and
+  Git-as-SOT for public standards (MCP `standards_get` + raw GitHub fallback; object
+  storage for private/large estate docs only).
 - **`standards/skills/repo-layout/SKILL.md`:** aligned step 4 with the hub-and-spoke
-  `AGENTS.md` pattern and multi-tool/golden-file pointers.
+  `AGENTS.md` pattern, Git-SOT rule, and multi-tool/golden-file pointers.
+
+### Added — repository (not vendored; `standards/VERSION` unchanged)
+
+- **`.github/workflows/pages.yml`:** publish `standards/` and `README.md` to GitHub
+  Pages on push to `main` (and `workflow_dispatch`) for human browsing.
 
 ### Changed — `templates/` (seeded once; not vendored)
 

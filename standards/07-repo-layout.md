@@ -107,3 +107,8 @@ under 200 lines) as a strict routing hub rather than pasting full style guides o
 - **Golden-file pointers:** Prefer pointing to one canonical in-repo implementation file
   over writing abstract prose explaining a pattern (for example, pointing to a reference
   handler or integration test).
+- **Single source of truth for standards:** Git (`engineering-standards`) owns public
+  standards; object storage owns private or large estate documents — never mirror public
+  standards into object storage. Agents retrieve standards via the MCP tool
+  (`standards_get`, accepting a single ID string or an array of IDs) with raw GitHub as
+  the public fallback, and GitHub Pages for human browsing.
