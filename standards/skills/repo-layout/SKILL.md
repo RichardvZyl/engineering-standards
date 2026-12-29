@@ -35,7 +35,7 @@ Load those only when their descriptions match the task. Do not load the rest of 
 1. The shape in the standard describes the checkout, not a deploy tree. The root holds configuration, not content.
 2. src/ and tests/ mirror one another. Documentation lives in docs/, with the exceptions the standard names. docs/planning/ holds run artifacts, not agent state. standards/ is vendored and read-only.
 3. Directories are lowercase and hyphenated, except where a .NET project directory matches its project name. A name says what the thing is. Common, Shared, Utils, and Helpers are prohibited as project or namespace names.
-4. AGENTS.md holds what is true of this project only, plus the path-to-domain-doc routing table, the working conventions an agent must know before starting, and the sole exception authorizer. A line that names a repo, org, client, or product does not belong in standards/. If those conventions are missing, stop and follow Conventions first.
+4. AGENTS.md holds what is true of this project only, using the hub-and-spoke (pointer) pattern (target <= 200 lines): a standards/documentation pointer index, path-to-domain-doc routing table, working conventions, sole exception authorizer, and optional golden-file pointers. Tool-specific files (`CLAUDE.md` via `@AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.mdc`) point to `AGENTS.md` rather than duplicating rules; subfolder `AGENTS.md` and glob-triggered rules scope subtree/file-type rules. A line that names a repo, org, client, or product does not belong in standards/. If those conventions are missing, stop and follow Conventions first.
 
 ## Do not
 

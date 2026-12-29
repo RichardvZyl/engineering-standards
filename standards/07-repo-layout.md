@@ -86,3 +86,24 @@ The division is strict, and it is the reason these standards can be public:
 
 A line that names a repository, organisation, client or product belongs in `AGENTS.md`. If it
 appears in `standards/`, it is in the wrong file.
+
+### Hub-and-spoke operating instructions
+
+Root `AGENTS.md` uses the **hub-and-spoke (pointer) pattern**: keep it concise (target at or
+under 200 lines) as a strict routing hub rather than pasting full style guides or checklists.
+
+- **Standards & documentation pointer index:** `AGENTS.md` includes a trigger-to-target
+  routing table pointing to the exact `standards/NN-*.md` file, `docs/` guide, or
+  `docs/adr/` directory so agents load rules on demand and never miss an applicable standard.
+- **Multi-tool pointer wiring:** `AGENTS.md` is the canonical instruction hub. Tool-specific
+  entry points (`CLAUDE.md` importing `@AGENTS.md`, `.github/copilot-instructions.md`, and
+  `.cursor/rules/*.mdc` core/glob rules) point to `AGENTS.md` rather than duplicating rules.
+- **Scoped subfolder overrides:** In a monorepo or multi-layer repository, a subfolder may
+  carry a short `AGENTS.md` (around 20 lines) for layer-specific rules; child instructions
+  override parent instructions for that subtree.
+- **Glob-triggered rules:** Tool-specific rule files (such as `.cursor/rules/*.mdc` or
+  `.claude/rules/`) scope language or data-layer checklists by file glob (for example
+  `**/*.sql` or `*Migration*.cs`) so agents load them only when touching matching files.
+- **Golden-file pointers:** Prefer pointing to one canonical in-repo implementation file
+  over writing abstract prose explaining a pattern (for example, pointing to a reference
+  handler or integration test).
